@@ -5,226 +5,253 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nafis Kamal – Software engineering student, Dhaka</title>
 <meta name="description" content="Nafis Kamal is a computer science student in Dhaka building Django and Python products. Open to software engineering internships.">
-<meta name="theme-color" content="#EEF2FC">
+<meta name="theme-color" content="#FCFCFD">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nafis Kamal: why does it work?">
 <meta property="og:description" content="A computer science student in Dhaka who builds full-stack products and likes to understand them all the way down.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232338C4'/%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M9 11l2-4M14 6h5M22 8l1 4M21 16l-4 3'/%3E%3Cpath stroke='%23FF4B1F' d='M16 24v2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1122'/%3E%3Cg stroke='%23AFBEFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 11l1.500-3M14.500 6.500h4M22 9l.5 3.500M20 16l-3 2.500'/%3E%3Cpath stroke='%23FF9159' d='M16 23.500v1.500'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-/* Concept: a descent. The page starts at the surface with a question and gets
-   deeper, in colour and in argument, with every section.
-   One mark, the stitch, draws everything: the map, the diagrams, the open question.
-   One typeface, two minds: Commissioner is a plain sans for the engineering and
-   grows chiselled flares (the FLAR axis) for the philosophy. */
+/* Two voices. Questions are set in Newsreader, answers in Geist.
+   Figures sit in quiet panels; the two dark panels open and close the page.
+   Blue is for things you can act on. Orange only ever means "far" or "refused". */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0B1038;--blue:#2338C4;--hot:#FF4B1F;--gut:clamp(1.25rem,5vw,5rem)}
-.d0{--bg:#EEF2FC;--fg:var(--ink);--soft:#475078;--line:#C3CDEB}
-.d1{--bg:#D9E3FA;--fg:var(--ink);--soft:#3F4870;--line:#A9BAE8}
-.d2{--bg:#B9CAF6;--fg:var(--ink);--soft:#323B66;--line:#8199DE}
-.d3{--bg:#2338C4;--fg:#fff;--soft:#D3DCFF;--line:#6478EC}
-.d4{--bg:#182690;--fg:#fff;--soft:#C0CBFA;--line:#4659CB}
-.d5{--bg:#10195F;--fg:#fff;--soft:#B1BDF0;--line:#36459F}
-.d6{--bg:#090E33;--fg:#fff;--soft:#A9B5E6;--line:#2C3878}
-.d0,.d1,.d2,.d3,.d4,.d5,.d6{background:var(--bg);color:var(--fg)}
-html{scroll-behavior:smooth;scroll-padding-top:4rem;background:#EEF2FC}
-body{font-family:'Commissioner',system-ui,sans-serif;font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:3px}
+:root{
+  --bg:#FCFCFD;--panel:#F3F5F9;--ink:#12151F;--text:#3B4150;--soft:#616879;--line:#E2E5EC;
+  --blue:#2A45CF;--orange:#C2450F;--night:#0D1122;
+  --serif:'Newsreader',Georgia,serif;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem)}
+a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-h1,h2,h3,.flare{font-variation-settings:'FLAR' 100,'VOLM' 100;font-weight:600;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
-h2{font-size:clamp(2.6rem,6.6vw,6.2rem);max-width:13ch}
-h3{font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.05}
-p{max-width:36rem;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);font-weight:500;text-wrap:balance}
+h1,h2,.q{font-family:var(--serif);font-weight:400;letter-spacing:-.018em}
+h1{font-size:clamp(2.5rem,4.6vw,3.5rem);line-height:1.06}
+h2{font-size:clamp(1.75rem,2.7vw,2.125rem);line-height:1.18}
+h3{font-size:1.25rem;line-height:1.35;letter-spacing:-.012em}
+p{text-wrap:pretty;max-width:38rem}
+small,.small{font-size:.875rem;line-height:1.55}
 .soft{color:var(--soft)}
-.band{padding:clamp(4.5rem,11vw,10rem) var(--gut)}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+section+section .wrap{position:relative}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:.7rem 1.25rem;font-weight:500;text-decoration:none;line-height:1.3;border:2px solid var(--fg);transition:background .15s,color .15s}
-.btn:hover{background:transparent;color:var(--fg)}
-.btn.line{background:transparent;color:var(--fg)}
-.btn.line:hover{background:var(--fg);color:var(--bg)}
-.btn:disabled{opacity:.4;pointer-events:none}
 
-/* header takes the colour of whatever depth it is over */
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;height:4rem;padding:0 var(--gut);background:var(--bg);transition:background .35s,color .35s}
-header a{text-decoration:none;display:inline-block;padding:.6rem 0}
-header a:hover{text-decoration:underline}
-.logo{font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
-nav{display:flex;gap:clamp(1rem,2.6vw,2.4rem);font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.625rem;padding:0 1.05rem;border-radius:8px;background:var(--ink);color:#fff;font-size:.9375rem;font-weight:500;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:#2B3145}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #D3D8E2}
+.btn.ghost:hover{background:var(--panel)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.link{color:var(--ink);font-size:.9375rem;font-weight:500;text-decoration:underline;text-decoration-color:#C3C9D6;text-underline-offset:.3em;transition:text-decoration-color .15s}
+.link:hover{text-decoration-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
 
-/* surface: the question */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:3vw;padding:0 var(--gut) 3.5rem;min-height:calc(100svh - 4rem);align-items:center}
-.ask{position:relative;z-index:2;pointer-events:none}
-.ask>*{pointer-events:auto}
-h1{font-size:min(12.4vw,23svh,13rem);line-height:.84;letter-spacing:-.05em;margin:0 0 clamp(1.8rem,4vh,3rem) -.04em;pointer-events:none}
-h1 span{display:block;white-space:nowrap}
-.lead{font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.5;max-width:29rem}
-.cta{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.8rem}
-.map{position:relative;height:min(calc(100svh - 6rem),60rem);min-height:34rem;aspect-ratio:475/665}
-.map canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:sticky;top:0;z-index:10;background:rgba(252,252,253,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:3.75rem}
+header a{text-decoration:none;font-size:.9063rem;color:var(--soft);padding:.6rem 0;transition:color .15s}
+header a:hover{color:var(--ink)}
+header .logo{color:var(--ink);font-weight:500;font-size:1rem;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(1.1rem,2.4vw,1.9rem)}
+
+/* opening */
+.hero{padding:clamp(2.5rem,5vw,4rem) 0 clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31rem);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.lead{font-size:1.125rem;line-height:1.6;margin:1.35rem 0 1.9rem;max-width:29rem}
+.lead b{font-weight:500;color:var(--ink)}
+.facts{margin-top:2.75rem;border-top:1px solid var(--line);max-width:29rem}
+.facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.facts dt{color:var(--soft)}
+.facts dd{color:var(--ink)}
+.night{background:var(--night);color:#C3CAE0;border-radius:16px;overflow:hidden}
+.stage{position:relative;width:min(100% - 3rem,23.5rem,max(18rem,(100svh - 18rem)*.714));margin:1.4rem auto 1rem;aspect-ratio:475/665}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .hub{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;opacity:0;transition:opacity .4s;touch-action:none;cursor:grab;display:grid;place-items:center}
 .hub:active{cursor:grabbing}
-.hub::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--ink);transition:transform .15s}
-.hub:hover::before,.hub:focus-visible::before{transform:scale(1.25)}
+.hub::before{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--night),0 0 0 5px #fff;transition:transform .15s}
+.hub:hover::before,.hub:focus-visible::before{transform:scale(1.2)}
+.hub:focus-visible{outline-color:#fff;border-radius:50%}
 .hub.fixed{pointer-events:none}
-.hub.fixed::before{border-radius:0;width:16px;height:16px;box-shadow:0 0 0 5px var(--bg)}
-.hub span{position:absolute;left:36px;white-space:nowrap;font-weight:600;font-size:.95rem;line-height:1;background:var(--bg);padding:.25rem .45rem}
-.ready .hub,.ready .bay{opacity:1}
-.bay{position:absolute;left:-7%;bottom:-1.6rem;width:72%;opacity:0;transition:opacity .6s .2s}
-.km{font-size:clamp(2.4rem,min(3.7vw,6svh),3.8rem);line-height:.9;font-variant-numeric:tabular-nums}
-.bay p{font-size:.95rem;line-height:1.35;margin:.3rem 0 .7rem;max-width:19rem}
-.tools{display:flex;gap:.5rem;flex-wrap:wrap}
-.tools .btn{padding:.5rem .8rem;font-size:.95rem;min-height:44px}
-.tools .sq{width:44px;padding:0;font-size:1.3rem;line-height:1}
+.hub.fixed::before{border-radius:2px;width:10px;height:10px;box-shadow:0 0 0 4px var(--night)}
+.hub span{position:absolute;left:33px;white-space:nowrap;font-size:.8125rem;font-weight:500;line-height:1;color:#fff;background:var(--night);padding:.2rem .35rem;border-radius:4px}
+.ready .hub{opacity:1}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem 1.25rem;padding:1rem 1.25rem;border-top:1px solid #232A45}
+.bar p{font-size:.8125rem;line-height:1.45;flex:1 1 11rem;max-width:13rem}
+.bar strong{display:block;color:#fff;font-weight:500;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:.4rem}
+.night .btn{background:#fff;color:var(--ink);min-height:2.5rem;font-size:.875rem;padding:0 .9rem}
+.night .btn:hover{background:#DDE3F6}
+.night .btn.sq{width:2.5rem;padding:0;background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #3A4366;font-size:1.05rem;font-weight:400}
+.night .btn.sq:hover{background:#1C2340}
 
-/* "why?" chains: nested details, each one a layer further down */
-.why{margin-top:1.4rem;max-width:36rem}
-.why summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1.5rem 1fr;align-items:baseline;font-weight:600;font-size:1.2rem;line-height:1.35;padding:.45rem 0;font-variation-settings:'FLAR' 100,'VOLM' 100}
+/* "why?" chains */
+.why{border-top:1px solid var(--line)}
+.why summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0;font-family:var(--serif);font-size:1.125rem;line-height:1.35;color:var(--ink)}
 .why summary::-webkit-details-marker{display:none}
-.why summary::before{content:"";width:1rem;height:3px;border-radius:2px;background:var(--mark,var(--hot));transform:translateY(-.35em);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.why[open]>summary::before{transform:translateY(-.35em) rotate(90deg)}
-.why summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
-.why>p,.why .why{margin-left:1.5rem}
-.why .why{margin-top:.9rem}
-.why>p{color:var(--soft)}
+.why summary::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(var(--blue),var(--blue)) center/100% 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) center/1.5px 100% no-repeat;transition:transform .25s}
+.why[open]>summary::after{transform:rotate(45deg)}
+.why summary:hover{color:var(--blue)}
+.why>p{font-size:.9688rem;padding:0 2rem 1.1rem 0}
+.why .why{margin-left:1.25rem}
+.chain{border-bottom:1px solid var(--line);margin-top:1.5rem}
 
 /* work */
-.aiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem 6vw;align-items:center;margin-top:clamp(3rem,7vw,6rem)}
-.aiz h3{font-size:clamp(4rem,10vw,9.5rem);letter-spacing:-.05em;line-height:.85;margin:0 0 1.6rem -.04em}
-.aiz p+p{margin-top:1rem}
-.big{font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.4;font-weight:500}
-.links{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.8rem}
-.ring{position:relative;max-width:38rem;width:100%;margin:auto}
-.ring svg{display:block;width:100%;overflow:visible}
-.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.9rem;pointer-events:none}
-.ring .c>*{pointer-events:auto}
-.ring .flare{font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.1;max-width:9em;min-height:2.2em;display:grid;place-items:center}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:5rem clamp(3rem,8vw,9rem)}
-.pair h3{font-size:clamp(2.6rem,5vw,4.8rem);margin-left:-.03em}
-.pair .big{margin:1rem 0 0}
-.demo{margin:2.2rem 0;min-height:20rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
-.demo .links{margin:0;min-height:48px}
-.refs{list-style:none;display:grid;gap:1.1rem}
-.refs li{position:relative;line-height:1.35}
-.refs b{display:inline;font-weight:600;background:linear-gradient(var(--hot),var(--hot)) 0 56%/0 3px no-repeat;transition:background-size .5s}
-.refs li.no b{background-size:100% 3px}
-.refs small{display:block;font-size:1rem;color:var(--soft)}
-.refs em{font-style:normal;font-weight:600;color:var(--fg);visibility:hidden}
-.refs .yes em,.refs .no em{visibility:visible}
-.slots{position:relative;display:grid;grid-template-columns:repeat(6,1fr);height:13.5rem;align-items:end}
-.slot{text-align:center;font-size:.98rem;font-variant-numeric:tabular-nums}
-.slot i{display:block;height:7rem;width:4px;border-radius:2px;background:var(--ink);opacity:.35;margin:0 auto .6rem;transition:width .3s,opacity .3s}
-.slot.taken i{width:calc(100% - 10px);opacity:1;background:var(--blue)}
-.team{position:absolute;top:0;width:4.6rem;margin-left:-2.3rem;text-align:center;font-weight:600;font-size:.98rem;line-height:1.2;transition:transform .55s cubic-bezier(.5,0,.3,1)}
-.team::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--ink);margin:.35rem auto 0}
-.team.lost::after{background:var(--hot)}
-.team.snap{transition:none}
-.rest{margin-top:clamp(5rem,9vw,8rem);list-style:none;border-top:2px solid var(--ink)}
-.rest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:.4rem 3vw;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:baseline}
-.rest h3{font-size:clamp(1.4rem,2vw,1.8rem)}
+.head{margin-bottom:clamp(2rem,4vw,3rem)}
+.fig{background:var(--panel);border-radius:14px}
+.feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-bottom:clamp(4rem,8vw,6rem)}
+.feature h3{font-size:1.5rem}
+.desc{margin-top:.6rem}
+.tech{font-size:.875rem;color:var(--soft);margin-top:.75rem}
+.feature .row,.pair .row.after{margin-top:1.4rem}
+.ring{position:relative;aspect-ratio:1/.86;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .c{position:relative;width:11.5rem;height:11.5rem;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 32px -12px rgba(18,21,31,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center}
+.ring .c p{font-size:.9063rem;line-height:1.35;color:var(--ink);font-weight:500;max-width:8.5rem;min-height:2.7em;display:grid;place-items:center}
+.ring .btn{min-height:2.25rem;font-size:.875rem;padding:0 .85rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem clamp(2rem,4vw,3.25rem)}
+.demo{height:20.5rem;display:flex;flex-direction:column;padding:1.5rem;margin-bottom:1.6rem}
+.demo .row{margin-top:auto;font-size:.875rem;flex-wrap:nowrap;gap:.9rem;line-height:1.4}
+.demo .btn{min-height:2.375rem;font-size:.875rem;padding:0 .9rem;flex:none}
+.refs{list-style:none;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.refs li{padding:.72rem 1rem;font-size:.9063rem;line-height:1.4;color:var(--ink)}
+.refs li+li{border-top:1px solid var(--line)}
+.refs b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refs small{display:flex;justify-content:space-between;gap:1rem;font-size:.8125rem;color:var(--soft)}
+.refs em{font-style:normal;font-weight:500;color:var(--blue)}
+.refs .no em{color:var(--orange)}
+.refs .no b{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--orange)}
+.slots{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;padding-top:7rem}
+.slot{height:4.5rem;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.55rem;font-size:.8125rem;color:var(--soft);white-space:nowrap;transition:background .25s,color .25s}
+.slot.taken{background:var(--blue);color:#fff;box-shadow:none}
+.team{position:absolute;top:.25rem;width:2.125rem;height:2.125rem;margin-left:-1.0625rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.875rem;font-weight:500;transition:transform .55s cubic-bezier(.5,0,.25,1),background .2s,color .2s}
+.team.won{background:#fff;color:var(--blue)}
+.team.lost{background:var(--orange)}
+.rest{list-style:none;margin-top:clamp(4rem,8vw,6rem);border-top:1px solid var(--line)}
+.rest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) auto;gap:.3rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rest h3{font-size:1.0625rem}
+.rest p{font-size:.9688rem}
 
-/* research and thinking */
-.d3{--mark:#fff}.d4{--mark:#fff}
-.studies{display:grid;grid-template-columns:1.25fr 1fr;gap:4.5rem clamp(3rem,9vw,10rem);margin-top:clamp(3rem,7vw,6rem);align-items:start}
-.studies h3+p{margin-top:1.4rem}
-.studies p+p{margin-top:.9rem}
-.studies article:first-child h3{font-size:clamp(2.2rem,4.3vw,4.2rem)}
-.studies article:last-child{padding-top:clamp(0rem,8vw,8rem)}
-.state{font-weight:600}
-.quote{display:grid;margin-top:clamp(3rem,6vw,5rem)}
-.quote>*{grid-area:1/1;transition:opacity .35s}
-.human{font-size:clamp(2.1rem,5.6vw,5.4rem);line-height:1.02;max-width:19ch}
-.machine{font-weight:300;font-size:clamp(1.02rem,2.35vw,2.3rem);line-height:1.45;letter-spacing:.02em;font-variant-numeric:tabular-nums;word-spacing:.25em;max-width:46ch;opacity:0;visibility:hidden}
+/* research, thinking, practice */
+.tint{background:var(--panel)}
+.tint .why,.tint .chain{border-color:#D9DDE7}
+.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2.5rem,6vw,5rem)}
+.studies h3{font-size:1.25rem;margin-bottom:.7rem}
+.state{font-size:.875rem;color:var(--soft);margin-top:.9rem}
+.think{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem clamp(2.5rem,7vw,6rem);align-items:start}
+.quote{display:grid}
+.quote>*{grid-area:1/1;transition:opacity .3s}
+.human{font-family:var(--serif);font-size:clamp(1.6rem,2.9vw,2.25rem);line-height:1.28;letter-spacing:-.015em;color:var(--ink);max-width:23em}
+.machine{font-size:clamp(.9rem,1.35vw,1.0625rem);line-height:1.75;letter-spacing:.03em;word-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--blue);opacity:0;visibility:hidden;max-width:34rem}
 .asm .machine{opacity:1;visibility:visible}.asm .human{opacity:0;visibility:hidden}
-.cite{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;margin-top:2rem}
-.creed{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(3rem,8vw,9rem);margin-top:clamp(4rem,8vw,7rem)}
-
-/* practice */
-.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:3rem 6vw;align-items:end}
-.prac h2{font-size:clamp(2.2rem,4vw,3.8rem);grid-column:1}
-.prac .big{margin-top:1.4rem}
-.field{display:grid;gap:1.6rem}
+figcaption.row{margin-top:1.6rem}
+.creed p+p{margin-top:1rem}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:2.5rem clamp(2.5rem,6vw,5rem);border-top:1px solid var(--line);padding-top:clamp(4rem,8vw,6.5rem)}
+.nums{display:flex;gap:2.5rem;margin-top:1.6rem}
+.nums dd{font-size:1.5rem;line-height:1.2;color:var(--ink);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums dt{font-size:.875rem;color:var(--soft)}
+.nums div{display:flex;flex-direction:column-reverse}
+.field{display:grid;gap:1.4rem}
+.field p{display:flex;justify-content:space-between;max-width:none;font-size:.875rem;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+.field p span:first-child{color:var(--ink);font-weight:500}
 .field canvas{display:block;width:100%}
-.field p{display:flex;justify-content:space-between;max-width:none;font-variant-numeric:tabular-nums;margin-bottom:.3rem}
 
-/* the bottom: an open question */
-.end{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:2rem}
-.end canvas{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);height:min(86%,54rem);aspect-ratio:475/665}
-.end>*:not(canvas){position:relative;z-index:1}
-.mail{display:inline-block;font-size:clamp(1.35rem,3.1vw,2.9rem);font-weight:500;letter-spacing:-.025em;margin-top:2.5rem;text-decoration-thickness:2px;text-decoration-color:var(--hot)}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:5rem;color:var(--soft)}
+/* close */
+.close{padding-top:0;padding-bottom:0}
+.close .night{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:clamp(2rem,5vw,4rem)}
+.close h2{color:#fff}
+.close p{margin-top:.9rem;max-width:26rem}
+.close .row{margin-top:1.8rem}
+.close .link{color:#fff;text-decoration-color:#4A5480}
+.close .link:hover{text-decoration-color:#fff}
+.close canvas{height:20rem;aspect-ratio:475/665;margin-right:clamp(0rem,4vw,3.5rem)}
+footer{padding:1.75rem 0 2.25rem;font-size:.875rem;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:2.5rem}
-  h1{font-size:min(24vw,11rem)}
-  .map{width:100%;height:auto;min-height:0;margin:3rem auto 0;max-width:36rem}
-  .bay{position:static;width:auto}
-  .map{aspect-ratio:auto}
-  .map canvas{position:static;display:block;height:auto;aspect-ratio:475/665}
-  .aiz,.pair,.studies,.creed,.prac{grid-template-columns:1fr}
-  .studies article:last-child{padding-top:0}
-  .demo{min-height:0}
-  .rest li{grid-template-columns:1fr}
-  .end canvas{height:auto;width:72%;right:-8%;top:34%;opacity:.55}
-  .end h2{padding-top:0}
+  .hero .wrap,.feature,.think,.prac,.studies{grid-template-columns:minmax(0,1fr)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .hero .night{max-width:31rem;width:100%}
 }
-@media(max-width:560px){nav .m{display:none}.band{padding-block:5rem}}
+@media(max-width:560px){
+  .machine{font-size:.8125rem;line-height:1.6}
+  .m{display:none}
+  .rest li{grid-template-columns:1fr}
+  .demo{padding:1.1rem}
+  .slots{gap:.25rem}.slot{font-size:.75rem}
+  .close .night{grid-template-columns:1fr}
+  .close canvas{height:13rem;order:-1;margin:0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="d0" id="bar">
-  <a class="logo" href="#top">Nafis Kamal</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#research">Research</a>
-    <a class="m" href="#thinking">Thinking</a>
-    <a class="m" href="#practice">Practice</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Nafis Kamal</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+      <a class="m" href="#thinking">Thinking</a>
+      <a class="m" href="#practice">Practice</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
 
-  <!-- SURFACE -->
-  <section class="hero d0" data-d="d0">
-    <div class="ask">
-      <h1><span>Why </span><span>does it </span><span>work?</span></h1>
-      <p class="lead">I’m <b>Nafis Kamal</b>, a computer science student in Dhaka. I build full-stack products and I like to understand them all the way down. I’m looking for a software engineering internship.</p>
-      <div class="cta">
-        <a class="btn" href="cv.pdf" download>Download CV</a>
-        <a href="#work">See what I’ve built</a>
-      </div>
-    </div>
-    <div class="map" id="map" role="group" aria-label="Interactive map of Bangladesh. Move the warehouses to shorten the average distance to its 64 districts.">
-      <canvas id="sea" aria-hidden="true"></canvas>
-      <div class="bay">
-        <div class="km flare"><span id="km">–</span> km</div>
-        <p>from the average district to its nearest warehouse. Drag a round one to move it.</p>
-        <div class="tools">
-          <button class="btn" id="solve" type="button">Find better spots</button>
-          <button class="btn line sq" id="less" type="button" aria-label="Remove a warehouse">−</button>
-          <button class="btn line sq" id="more" type="button" aria-label="Add a warehouse">+</button>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Why does it work?</h1>
+        <p class="lead">I’m <b>Nafis Kamal</b>, a computer science student who builds full-stack products and likes to understand them all the way down.</p>
+        <div class="row">
+          <a class="btn" href="cv.pdf" download>Download CV</a>
+          <a class="btn ghost" href="#work">See my work</a>
         </div>
-        <div class="vh" role="status" id="say"></div>
+        <dl class="facts">
+          <div><dt>Looking for</dt><dd>A software engineering internship</dd></div>
+          <div><dt>Studying</dt><dd>CSE, North South University</dd></div>
+          <div><dt>Works with</dt><dd>Python, Django, Java, C, SQL, REST</dd></div>
+          <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+        </dl>
+      </div>
+      <div class="night" role="group" aria-label="Interactive map of Bangladesh. Move the warehouses to shorten the average distance to its 64 districts.">
+        <div class="stage" id="map"><canvas id="sea" aria-hidden="true"></canvas></div>
+        <div class="bar">
+          <p><strong><span id="km">–</span> km</strong>from a district to its nearest warehouse, on average. Drag the round marker.</p>
+          <div class="tools">
+            <button class="btn sq" id="less" type="button" aria-label="Remove a warehouse">−</button>
+            <button class="btn sq" id="more" type="button" aria-label="Add a warehouse">+</button>
+            <button class="btn" id="solve" type="button">Find better spots</button>
+          </div>
+          <div class="vh" role="status" id="say"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="band d1" id="work" data-d="d1">
-    <h2>What have I actually shipped?</h2>
-    <div class="aiz">
-      <div>
-        <h3>Aizaah</h3>
-        <p class="big">A product showcase and ordering platform for an FMCG company. It’s a paid client project, live in production, and 24 distributors use it to place bulk orders.</p>
-        <p class="soft">Django and Python, with a login system, product uploads, discount ads and SSL.</p>
-        <div class="links"><a class="btn" href="https://aizahfood.net" target="_blank" rel="noopener">Visit aizahfood.net</a></div>
-        <details class="why"><summary>Why does a showcase need a backend?</summary>
+  <section id="work" style="padding-top:clamp(2rem,4vw,3rem)">
+    <div class="wrap">
+      <h2 class="head">What have I actually shipped?</h2>
+      <article class="feature">
+        <div class="fig ring" id="ring">
+          <svg viewBox="-250 -215 500 430" aria-hidden="true"></svg>
+          <div class="c">
+            <p id="ringsay" role="status">24 distributors, one site</p>
+            <button class="btn" type="button" id="order">Place an order</button>
+          </div>
+        </div>
+        <div>
+          <h3>Aizaah</h3>
+          <p class="desc">A product showcase and ordering platform for an FMCG company. It’s a paid client project, live in production, and 24 distributors use it to place bulk orders.</p>
+          <p class="tech">Django, Python, product uploads, discount ads, SSL</p>
+          <div class="row"><a class="btn ghost" href="https://aizahfood.net" target="_blank" rel="noopener">Visit aizahfood.net</a></div>
+          <div class="chain"><details class="why"><summary>Why does a showcase need a backend?</summary>
           <p>Because the catalogue changes. Products load from Django, so adding one is an upload, not an edit to the page.</p>
           <details class="why"><summary>Why make distributors sign in?</summary>
             <p>Because a bulk order has to belong to someone. Signing in ties it to one of 24 names.</p>
@@ -232,33 +259,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
               <p>Because the client said so. I gathered the requirements from them directly, before building.</p>
             </details>
           </details>
-        </details>
-      </div>
-      <div class="ring" id="ring">
-        <svg viewBox="-300 -300 600 600" aria-hidden="true"></svg>
-        <div class="c">
-          <div class="flare" id="ringsay" role="status">24 distributors, one site</div>
-          <button class="btn" type="button" id="order">Place an order</button>
+        </details></div>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section class="band d2" data-d="d2" aria-label="More projects">
-    <div class="pair">
-      <article>
-        <h3>ScholarMate</h3>
-        <p class="big">An offline-first AI research workspace that checks its own citations.</p>
-        <div class="demo">
-          <ul class="refs" id="refs">
-            <li data-r="Found on arXiv"><b>Attention Is All You Need</b><small>Vaswani et al., 2017. <em></em></small></li>
-            <li data-r="No such paper"><b>Deep Recall Networks for Honest Machines</b><small>Harlow et al., 2021. <em></em></small></li>
-            <li data-r="Found on arXiv"><b>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</b><small>Lewis et al., 2020. <em></em></small></li>
-          </ul>
-          <div class="links"><button class="btn" type="button" id="check">Check the citations</button><span id="refsay" role="status">One of these is invented.</span></div>
-        </div>
-        <p class="soft">My CSE299 capstone at North South University, for web, Android, iOS and Windows. Flutter, FastAPI, Supabase and a local SQLite vector store.</p>
-        <details class="why"><summary>Why check the citations?</summary>
+      <div class="pair">
+        <article>
+          <div class="fig demo">
+            <ul class="refs" id="refs">
+              <li data-r="Found on arXiv"><b>Attention Is All You Need</b><small>Vaswani et al., 2017<em></em></small></li>
+              <li data-r="No such paper"><b>Deep Recall Networks for Honest Machines</b><small>Harlow et al., 2021<em></em></small></li>
+              <li data-r="Found on arXiv"><b>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</b><small>Lewis et al., 2020<em></em></small></li>
+            </ul>
+            <div class="row"><button class="btn" type="button" id="check">Check citations</button><span id="refsay" role="status">One of these is invented.</span></div>
+          </div>
+          <h3>ScholarMate</h3>
+          <p class="desc">An offline-first AI research workspace that checks its own citations. My CSE299 capstone, for web, Android, iOS and Windows.</p>
+          <p class="tech">Flutter, FastAPI, Supabase, SQLite vector store</p>
+          <div class="chain"><details class="why"><summary>Why check the citations?</summary>
           <p>A language model can write a reference that looks perfect and doesn’t exist. So each one is looked up in CrossRef and arXiv.</p>
           <details class="why"><summary>Why would it invent one?</summary>
             <p>It is built to continue text plausibly. Plausible and true are different things.</p>
@@ -266,21 +284,21 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
               <p>Because it can be made to read first. One retrieval pipeline finds the relevant passages in your own papers, and search, chat, tagging and citations all start from those.</p>
             </details>
           </details>
-        </details>
-        <div class="links"><a href="https://github.com/Nafis-Kamal-CodeQuest/ScholarMate" target="_blank" rel="noopener">ScholarMate on GitHub</a></div>
-      </article>
-      <article>
-        <h3>TurfSync</h3>
-        <p class="big">Sports turf booking for Dhaka, where a slot can only be sold once.</p>
-        <div class="demo">
-          <div class="slots" id="slots" aria-hidden="true">
-            <div class="slot"><i></i>4 pm</div><div class="slot"><i></i>5 pm</div><div class="slot"><i></i>6 pm</div><div class="slot"><i></i>7 pm</div><div class="slot"><i></i>8 pm</div><div class="slot"><i></i>9 pm</div>
-            <div class="team" style="left:12%">Team A</div><div class="team" style="left:88%">Team B</div>
+        </details></div>
+          <div class="row after"><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/ScholarMate" target="_blank" rel="noopener">ScholarMate on GitHub</a></div>
+        </article>
+        <article>
+          <div class="fig demo">
+            <div class="slots" id="slots" aria-hidden="true">
+              <div class="slot">4 pm</div><div class="slot">5 pm</div><div class="slot">6 pm</div><div class="slot">7 pm</div><div class="slot">8 pm</div><div class="slot">9 pm</div>
+              <div class="team" style="left:25%">A</div><div class="team" style="left:92%">B</div>
+            </div>
+            <div class="row"><button class="btn" type="button" id="race">Both book 7 pm</button><span id="racesay" role="status">Two teams, the same instant.</span></div>
           </div>
-          <div class="links"><button class="btn" type="button" id="race">Both book 7 pm</button><span id="racesay" role="status">At the same instant.</span></div>
-        </div>
-        <p class="soft">Backend first: Django handles the booking logic, with a Tailwind landing page in front. Being prepared for deployment.</p>
-        <details class="why"><summary>Why can’t both teams get it?</summary>
+          <h3>TurfSync</h3>
+          <p class="desc">Sports turf booking for Dhaka, where a slot can only be sold once. Built backend first, and being prepared for deployment.</p>
+          <p class="tech">Django, Python, Tailwind CSS, REST API</p>
+          <div class="chain"><details class="why"><summary>Why can’t both teams get it?</summary>
           <p>Each booking runs inside a database transaction. The first one goes through. The second finds the slot taken and is told so.</p>
           <details class="why"><summary>Why not check first, then book?</summary>
             <p>Because both teams can check in the same instant, and both would see a free slot. Checking and booking have to be one step.</p>
@@ -288,26 +306,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
               <p>A database can hold two rows for 7 pm. A field can’t hold two matches.</p>
             </details>
           </details>
-        </details>
-        <div class="links"><a href="https://github.com/Nafis-Kamal-CodeQuest/TurfSync" target="_blank" rel="noopener">TurfSync on GitHub</a></div>
-      </article>
-    </div>
-    <ul class="rest">
-      <li><h3>PlantWise</h3><p>Identifies plant diseases from a photo and suggests treatments, with a blog for sharing farming knowledge. Python and Django.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener" aria-label="PlantWise on GitHub">GitHub</a></li>
-      <li><h3>Personal Finance Tracker</h3><p>Tracks income and expenses by category, with monthly summaries and charts of spending over time. Python.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener" aria-label="Personal Finance Tracker on GitHub">GitHub</a></li>
-      <li><h3>Banking Management GUI</h3><p>A desktop banking simulation: open an account, deposit, withdraw and check a balance. A study in object design.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener" aria-label="Banking Management GUI on GitHub">GitHub</a></li>
+        </details></div>
+          <div class="row after"><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/TurfSync" target="_blank" rel="noopener">TurfSync on GitHub</a></div>
+        </article>
+      </div>
+      <ul class="rest">
+      <li><h3>PlantWise</h3><p>Identifies plant diseases from a photo and suggests treatments, with a blog for sharing farming knowledge. Python and Django.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener" aria-label="PlantWise on GitHub">GitHub</a></li>
+      <li><h3>Personal Finance Tracker</h3><p>Tracks income and expenses by category, with monthly summaries and charts of spending over time. Python.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener" aria-label="Personal Finance Tracker on GitHub">GitHub</a></li>
+      <li><h3>Banking Management GUI</h3><p>A desktop banking simulation: open an account, deposit, withdraw and check a balance. A study in object design.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener" aria-label="Banking Management GUI on GitHub">GitHub</a></li>
     </ul>
+    </div>
   </section>
 
-  <!-- RESEARCH -->
-  <section class="band d3" id="research" data-d="d3">
-    <h2>What am I still trying to figure out?</h2>
-    <div class="studies">
-      <article>
-        <h3>Where should a nationwide delivery network put its warehouses?</h3>
-        <p>A last-mile delivery system for all of Bangladesh, modelled on a large operator in Dhaka that handles thousands of deliveries a day. How many warehouses should it add beyond the Dhaka hub, where do they matter most, and how should solar-charged electric trucks be routed between them? We optimize for cost and distance, not time alone.</p>
-        <p class="state">Capstone research, team of four, moving into data collection.</p>
-        <details class="why"><summary>Why do the warehouses on the map settle where they do?</summary>
+  <section class="tint" id="research">
+    <div class="wrap">
+      <h2 class="head">What am I still trying to figure out?</h2>
+      <div class="studies">
+        <article>
+          <h3>Where should a nationwide delivery network put its warehouses?</h3>
+          <p>A last-mile delivery system for all of Bangladesh, modelled on a large operator in Dhaka that handles thousands of deliveries a day. How many warehouses should it add beyond the Dhaka hub, where do they matter most, and how should solar-charged electric trucks be routed? We optimize for cost and distance, not time alone.</p>
+          <p class="state">Capstone research, team of four, moving into data collection</p>
+          <div class="chain"><details class="why"><summary>Why do the warehouses on the map settle where they do?</summary>
           <p>The <a href="#top">map at the top</a> is a toy version of this question. Each district picks its nearest warehouse, then each warehouse moves to the middle of the districts that picked it. Repeat until nobody switches, from many starting points, and keep the shortest.</p>
           <details class="why"><summary>Why isn’t that the answer?</summary>
             <p>It measures straight lines and counts every district once. Real trucks follow roads, wait at rivers and run out of charge, and real demand is uneven.</p>
@@ -315,62 +334,68 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
               <p>Because it shows exactly what’s missing. The gap between the toy and the country is the research.</p>
             </details>
           </details>
-        </details>
-      </article>
-      <article>
-        <h3>Does a fix for vision-language models hold up in the real world?</h3>
-        <p>These models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (Shahgir et al., 2026) addresses it. We ask whether it still holds on fine-grained, real-world problems, starting with a small model and scaling up with LoRA.</p>
-        <p class="state">Proposal stage, with two coauthors.</p>
-      </article>
+        </details></div>
+        </article>
+        <article>
+          <h3>Does a fix for vision-language models hold up in the real world?</h3>
+          <p>These models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (Shahgir et al., 2026) addresses it. We ask whether it still holds on fine-grained, real-world problems, starting with a small model and scaling up with LoRA.</p>
+          <p class="state">Proposal stage, with two coauthors</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- THINKING -->
-  <section class="band d4" id="thinking" data-d="d4">
-    <h2 class="vh">What makes code worth reading?</h2>
-    <figure id="quote">
-      <blockquote class="quote" style="margin-top:0">
-        <p class="human flare" style="max-width:19ch">Programs must be written for people to read, and only incidentally for machines to execute.</p>
-        <p class="machine" aria-hidden="true"></p>
-      </blockquote>
-      <figcaption class="cite"><button class="btn" type="button" id="flip">Read it as a machine</button><span class="soft">Abelson and Sussman, <cite>Structure and Interpretation of Computer Programs</cite></span></figcaption>
-    </figure>
-    <div class="creed">
-      <p>I care less about making something run than about knowing why it runs, and how it could run better. Readable, maintainable, purposeful code is what I aim for.</p>
-      <p>I’m drawn to the place where algorithms meet product thinking, where a clean abstraction solves a real person’s problem. I believe consistency compounds into mastery.</p>
+  <section id="thinking">
+    <div class="wrap think">
+      <h2 class="vh">What makes code worth reading?</h2>
+      <figure id="quote">
+        <blockquote class="quote">
+          <p class="human">Programs must be written for people to read, and only incidentally for machines to execute.</p>
+          <p class="machine" aria-hidden="true"></p>
+        </blockquote>
+        <figcaption class="row"><button class="btn ghost" type="button" id="flip">Read it as a machine</button><span class="small soft">Abelson and Sussman, <cite>Structure and Interpretation of Computer Programs</cite></span></figcaption>
+      </figure>
+      <div class="creed">
+        <p>I care less about making something run than about knowing why it runs, and how it could run better. Readable, maintainable, purposeful code is what I aim for.</p>
+        <p>I’m drawn to the place where algorithms meet product thinking, where a clean abstraction solves a real person’s problem. I believe consistency compounds into mastery.</p>
+      </div>
     </div>
   </section>
 
-  <!-- PRACTICE -->
-  <section class="band d5" id="practice" data-d="d5">
-    <div class="prac">
+  <section id="practice" style="padding-top:0">
+    <div class="wrap"><div class="prac">
       <div>
         <h2>How do I get better at hard problems?</h2>
-        <p class="big">One at a time. 200+ solved, 120 days in a row.</p>
+        <dl class="nums"><div><dt>problems solved</dt><dd>200+</dd></div><div><dt>day streak</dt><dd>120</dd></div></dl>
       </div>
       <div class="field" id="field">
         <div><p><span>Easy</span><span>150 of 250</span></p><canvas data-n="150" data-of="250" aria-hidden="true"></canvas></div>
         <div><p><span>Medium</span><span>100 of 350</span></p><canvas data-n="100" data-of="350" aria-hidden="true"></canvas></div>
         <div><p><span>Hard</span><span>15 of 150</span></p><canvas data-n="15" data-of="150" aria-hidden="true"></canvas></div>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <!-- THE BOTTOM -->
-  <section class="band end d6" id="contact" data-d="d6">
-    <canvas id="deep" aria-hidden="true"></canvas>
-    <div>
-      <h2>Have a problem worth thinking through?</h2>
-      <a class="mail" href="mailto:nafis.kamal.ii7@gmail.com">nafis.kamal.ii7@gmail.com</a>
-      <div class="links">
-        <a href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/nafis-kamal-657250373/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="cv.pdf" download>Download CV</a>
+  <section class="close" id="contact">
+    <div class="wrap">
+      <div class="night">
+        <div>
+          <h2>Have a problem worth thinking through?</h2>
+          <p>I’m looking for an internship where I can contribute, learn fast, and ship things people use.</p>
+          <div class="row">
+            <a class="btn" href="mailto:nafis.kamal.ii7@gmail.com">nafis.kamal.ii7@gmail.com</a>
+            <a class="link" href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/nafis-kamal-657250373/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link" href="cv.pdf" download>CV</a>
+          </div>
+        </div>
+        <canvas id="deep" aria-hidden="true"></canvas>
       </div>
     </div>
-    <footer><span>© 2026 Nafis Kamal. Dhaka, Bangladesh.</span><span>It’s questions all the way down.</span></footer>
   </section>
 </main>
+
+<footer><div class="wrap"><span>© 2026 Nafis Kamal. Dhaka, Bangladesh.</span><span>It’s questions all the way down.</span></div></footer>
 
 <script>
 (()=>{
@@ -397,13 +422,13 @@ const wet=(x,y)=>rivers.some(r=>{for(let i=1;i<r.length;i++)if(segDist(x,y,r[i-1
 const hex=(s,ok)=>{const o=[];let row=0;for(let y=s/2;y<H;y+=s*.866,row++)for(let x=row%2?s/2:s;x<W;x+=s)if(ok(x,y))o.push([x,y]);return o};
 
 /* One stitch per patch of land. Rivers are the places left unstitched. */
-const ground=hex(8.4,(x,y)=>inside(x,y)&&!wet(x,y));
+const ground=hex(9,(x,y)=>inside(x,y)&&!wet(x,y));
 
 /* The same number of stitches, arranged as a question mark. */
 function mark(n){
   const c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d',{willReadFrequently:true});
-  g.font='600 780px Commissioner, sans-serif';g.textAlign='center';
+  g.font='600 800px Newsreader, serif';g.textAlign='center';
   const m=g.measureText('?');
   g.fillText('?',W/2,H/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
   const px=g.getImageData(0,0,W,H).data,ok=(x,y)=>px[((y|0)*W+(x|0))*4+3]>127;
@@ -420,7 +445,7 @@ const mapEl=$('#map'),sea=$('#sea'),dhaka=towns[GEO.d.findIndex(d=>d[0]==='Dhaka
 const hubs=[{x:dhaka[0],y:dhaka[1],fixed:true},{x:km(91.5,24.6)[0],y:km(91.5,24.6)[1]}];
 const spare=[km(89.1,25.3),km(91.9,22.6),km(89.4,23),km(90.4,22.6)];
 const nearest=(x,y)=>{let b=hubs[0],m=1e9;for(const h of hubs){const d=Math.hypot(h.x-x,h.y-y);if(d<m){m=d;b=h}}return[b,m]};
-const ramp=[[35,56,196],[122,58,190],[232,62,92],[255,75,31]];
+const ramp=[[104,130,255],[158,142,240],[242,146,140],[255,145,89]];
 const shades=Array.from({length:12},(_,i)=>{const t=i/11*3,k=Math.min(2,t|0),f=t-k;
   return`rgb(${ramp[k].map((v,j)=>Math.round(v+(ramp[k+1][j]-v)*f))})`});
 let scale=1,S=[],born=0,busy=false,visible=true;
@@ -439,14 +464,14 @@ function draw(now){
     const l=(1-e)*2.7+e*(2.6+far*3.2),cx=Math.cos(s.a)*l,cy=Math.sin(s.a)*l,b=buckets[Math.round(far*11)];
     b.moveTo(x-cx,y-cy);b.lineTo(x+cx,y+cy);
   }
-  g.lineCap='round';g.lineWidth=1.75;
+  const u=W/sea.clientWidth;g.lineCap='round';g.lineWidth=1.2*u;
   buckets.forEach((b,i)=>{g.strokeStyle=shades[i];g.stroke(b)});
   if(calm||age>2700){                              // routes: one per district
     const k=calm?1:clamp((age-2700)/800,0,1);
-    g.fillStyle=g.strokeStyle='#0B1038';g.lineWidth=.8;g.beginPath();
+    g.fillStyle=g.strokeStyle='#fff';g.lineWidth=.6*u;g.beginPath();
     for(const t of towns){const[h]=nearest(t[0],t[1]);g.moveTo(h.x,h.y);g.lineTo(h.x+(t[0]-h.x)*k,h.y+(t[1]-h.y)*k)}
-    g.globalAlpha=.55;g.stroke();g.globalAlpha=k;
-    for(const t of towns){g.beginPath();g.arc(t[0],t[1],2.3,0,7);g.fill()}
+    g.globalAlpha=.3;g.stroke();g.globalAlpha=k;
+    for(const t of towns){g.beginPath();g.arc(t[0],t[1],1.5*u,0,7);g.fill()}
     g.globalAlpha=1;
   }
   if(moving&&visible)requestAnimationFrame(draw);else busy=false;
@@ -471,7 +496,7 @@ function build(h){
     el.onkeydown=e=>{const v={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
       if(!v)return;e.preventDefault();glide++;const x=h.x+v[0],y=h.y+v[1];if(inside(x,y)){h.x=x;h.y=y;place();tell()}};
   }
-  mapEl.insertBefore(el,mapEl.querySelector('.bay'));
+  mapEl.append(el);
 }
 let glide=0;
 function solve(){
@@ -517,7 +542,7 @@ function drawDeep(){
     const l=2.5+2.2*clamp(1-d/170,0,1),cx=Math.cos(s.a)*l,cy=Math.sin(s.a)*l,b=d<62?hot:cold;
     b.moveTo(s.q[0]-cx,s.q[1]-cy);b.lineTo(s.q[0]+cx,s.q[1]+cy);
   }
-  g.lineCap='round';g.lineWidth=1.7;g.strokeStyle='#93A5FF';g.stroke(cold);g.strokeStyle='#FF4B1F';g.stroke(hot);
+  g.lineCap='round';g.lineWidth=1.1*W/deep.clientWidth;g.strokeStyle='#8FA3FF';g.stroke(cold);g.strokeStyle='#FF9159';g.stroke(hot);
   if(mv&&dvis)requestAnimationFrame(drawDeep);else dbusy=false;
 }
 const wakeDeep=()=>{if(!dbusy&&D.length){dbusy=true;requestAnimationFrame(drawDeep)}};
@@ -528,11 +553,11 @@ $('#contact').addEventListener('pointermove',e=>{const r=deep.getBoundingClientR
 /* ---------- practice: one stitch per problem ---------- */
 function drawField(){
   for(const c of $$('#field canvas')){
-    const n=+c.dataset.n,of=+c.dataset.of,w=c.parentNode.clientWidth,cols=w<520?25:50,p=w/cols,rh=w<520?20:22;
+    const n=+c.dataset.n,of=+c.dataset.of,w=c.parentNode.clientWidth,cols=w<520?25:50,p=w/cols,rh=15;
     c.style.height=Math.ceil(of/cols)*rh+'px';const s=fit(c,w),g=c.getContext('2d');g.scale(s,s);g.lineCap='round';
     for(let i=0;i<of;i++){const x=(i%cols+.5)*p,y=((i/cols|0)+.5)*rh,done=i<n;
-      g.strokeStyle=done?'#fff':'#5364C4';g.lineWidth=done?2.6:1.6;g.beginPath();
-      if(done){g.moveTo(x,y-6.5);g.lineTo(x,y+6.5)}else{g.moveTo(x-3,y);g.lineTo(x+3,y)}g.stroke()}
+      g.strokeStyle=done?'#2A45CF':'#CDD2DE';g.lineWidth=done?1.5:1.2;g.beginPath();
+      if(done){g.moveTo(x,y-4.5);g.lineTo(x,y+4.5)}else{g.moveTo(x-2,y);g.lineTo(x+2,y)}g.stroke()}
   }
 }
 
@@ -540,7 +565,7 @@ function drawField(){
 function size(){scale=fit(sea,W);const r=deep.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
   deep.width=r.width*d;deep.height=r.height*d;ds=deep.width/W;place();wakeDeep();drawField()}
 hubs.forEach(build);
-Promise.race([document.fonts.load('600 80px Commissioner','?'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{
+Promise.race([document.fonts.load('600 80px Newsreader','?'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{
   const q=mark(ground.length);
   S=ground.map((p,i)=>({p,q:q[i]||p,a:Math.PI/2,lean:Math.PI/2.6,late:p[1]*.55+Math.random()*180}));
   D=q.map(p=>({q:p,a:0}));
@@ -550,27 +575,19 @@ Promise.race([document.fonts.load('600 80px Commissioner','?'),new Promise(r=>se
 });
 seen(sea,v=>{visible=v;if(v)wake()});
 
-/* header follows the depth */
-const bar=$('#bar'),depths=$$('[data-d]');let cur='d0';
-const sound=()=>{let d='d0';for(const s of depths)if(s.getBoundingClientRect().top<=65)d=s.dataset.d;
-  if(d!==cur){cur=d;bar.className=d}};
-addEventListener('scroll',sound,{passive:true});sound();
-
 /* ---------- Aizaah: 24 distributors around one site ---------- */
-const NS='http://www.w3.org/2000/svg',svg=$('#ring svg'),spokes=[];
-for(let i=0;i<24;i++){
-  const l=document.createElementNS(NS,'line');
-  l.setAttribute('x1',0);l.setAttribute('x2',0);l.setAttribute('y1',-292);l.setAttribute('y2',-226);
-  l.setAttribute('stroke','#2338C4');l.setAttribute('stroke-width',11);l.setAttribute('stroke-linecap','round');
-  const g=document.createElementNS(NS,'g');g.setAttribute('transform',`rotate(${i*15})`);g.append(l);svg.append(g);spokes.push(l);
-}
-let turn=0;
+const svg=$('#ring svg'),mk=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);svg.append(e);return e};
+const nodes=Array.from({length:24},(_,i)=>{const a=(i*15-90)*Math.PI/180,x=Math.cos(a)*205,y=Math.sin(a)*182;
+  return{x,y,line:mk('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#CBD1DE'})}});
+for(const n of nodes)n.dot=mk('circle',{cx:n.x,cy:n.y,r:5,fill:'#fff',stroke:'#8A93A8','stroke-width':1.5});
+const parcel=mk('circle',{r:4.5,fill:'#2A45CF',opacity:0});
+let turn=2;
 $('#order').onclick=async e=>{
-  const b=e.currentTarget,l=spokes[turn],say=$('#ringsay');b.disabled=true;turn=(turn+7)%24;
-  l.setAttribute('stroke','#FF4B1F');say.textContent='A distributor signs in';
+  const b=e.currentTarget,n=nodes[turn],say=$('#ringsay');b.disabled=true;turn=(turn+7)%24;
+  n.dot.setAttribute('stroke','#2A45CF');n.line.setAttribute('stroke','#2A45CF');say.textContent='A distributor signs in';
   await wait(900);say.textContent='The bulk order goes in';
-  if(!calm&&l.animate)await l.animate([{transform:'none'},{transform:'translateY(62px)'},{transform:'none'}],{duration:800,easing:'ease-in-out'}).finished;
-  say.textContent='Order placed';l.setAttribute('stroke','#0B1038');b.disabled=false;b.textContent='Place another';
+  if(!calm&&parcel.animate)await parcel.animate([{transform:`translate(${n.x}px,${n.y}px)`,opacity:1},{transform:`translate(${n.x*.3}px,${n.y*.3}px)`,opacity:1}],{duration:850,easing:'cubic-bezier(.5,0,.3,1)'}).finished;
+  say.textContent='Order placed';n.dot.setAttribute('fill','#2A45CF');n.line.setAttribute('stroke','#CBD1DE');b.disabled=false;b.textContent='Place another';
 };
 
 /* ---------- ScholarMate: is it real? ---------- */
@@ -578,18 +595,18 @@ $('#check').onclick=async e=>{
   const b=e.currentTarget,li=$$('#refs li');b.disabled=true;
   li.forEach(x=>{x.className='';x.querySelector('em').textContent=''});
   $('#refsay').textContent='Looking each one up.';
-  for(const x of li){await wait(600);x.querySelector('em').textContent=x.dataset.r+'.';x.className=x.dataset.r[0]==='N'?'no':'yes'}
-  $('#refsay').textContent='Two are real. One is gone.';b.disabled=false;b.textContent='Check again';
+  for(const x of li){await wait(600);x.querySelector('em').textContent=x.dataset.r;x.className=x.dataset.r[0]==='N'?'no':'yes'}
+  $('#refsay').textContent='Two are real. One isn’t.';b.disabled=false;b.textContent='Check again';
 };
 
 /* ---------- TurfSync: two teams, one slot ---------- */
 $('#race').onclick=async e=>{
   const b=e.currentTarget,box=$('#slots'),slot=box.children[3],T=$$('.team'),say=$('#racesay');b.disabled=true;
-  slot.classList.remove('taken');T.forEach(t=>{t.classList.remove('lost');t.style.transform=''});await wait(300);
+  slot.classList.remove('taken');T.forEach(t=>{t.classList.remove('lost','won');t.style.transform=''});await wait(300);
   const win=Math.random()<.5?0:1,x=slot.offsetLeft+slot.offsetWidth/2;
-  T.forEach((t,i)=>t.style.transform=`translate(${x-t.offsetLeft-t.offsetWidth/2+(i?38:-38)}px,8px)`);
+  T.forEach((t,i)=>t.style.transform=`translate(${x-t.offsetLeft-t.offsetWidth/2+(i?21:-21)}px,58px)`);
   say.textContent='Both ask for 7 pm.';await wait(950);
-  slot.classList.add('taken');T[win].style.transform=`translate(${x-T[win].offsetLeft-T[win].offsetWidth/2}px,18px)`;
+  slot.classList.add('taken');T[win].style.transform=`translate(${x-T[win].offsetLeft-T[win].offsetWidth/2}px,114px)`;T[win].classList.add('won');
   T[1-win].classList.add('lost');T[1-win].style.transform='';
   say.textContent=`Team ${'AB'[win]} got it. Team ${'AB'[1-win]} was told it’s taken.`;b.disabled=false;b.textContent='Try again';
 };
