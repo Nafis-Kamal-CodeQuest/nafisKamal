@@ -16,11 +16,13 @@
 <style>
 /* Two voices. Questions are set in Newsreader, answers in Geist.
    Figures sit in quiet panels; the two dark panels open and close the page.
-   Blue is for things you can act on. Orange only ever means "far" or "refused". */
+   Every project owns one hue (--tint, --accent), used in its figure, its button and its
+   "why?" marks. Blue is the page's own. Orange always means "far", "refused" or "flat". */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#FCFCFD;--panel:#F3F5F9;--ink:#12151F;--text:#3B4150;--soft:#616879;--line:#E2E5EC;
+  --bg:#FCFCFD;--panel:#F3F5F9;--ink:#0F121C;--text:#2D3341;--soft:#525A6D;--line:#D8DDE7;
   --blue:#2A45CF;--orange:#C2450F;--night:#0D1122;
+  --accent:var(--blue);--tint:var(--panel);
   --serif:'Newsreader',Georgia,serif;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
@@ -43,6 +45,10 @@ section+section .wrap{position:relative}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.625rem;padding:0 1.05rem;border-radius:8px;background:var(--ink);color:#fff;font-size:.9375rem;font-weight:500;text-decoration:none;transition:background .15s,border-color .15s}
 .btn:hover{background:#2B3145}
+.btn.main,.fig .btn{background:var(--accent)}
+.btn.main:hover,.fig .btn:hover{background:color-mix(in srgb,var(--accent) 82%,#000)}
+.fig .btn.ghost{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 32%,#fff)}
+.fig .btn.ghost:hover{background:color-mix(in srgb,var(--accent) 7%,#fff)}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #D3D8E2}
 .btn.ghost:hover{background:var(--panel)}
 .btn:disabled{opacity:.45;pointer-events:none}
@@ -56,6 +62,12 @@ header a{text-decoration:none;font-size:.9063rem;color:var(--soft);padding:.6rem
 header a:hover{color:var(--ink)}
 header .logo{color:var(--ink);font-weight:500;font-size:1rem;letter-spacing:-.01em}
 nav{display:flex;gap:clamp(1.1rem,2.4vw,1.9rem)}
+
+.amber{--tint:#FDF1DD;--accent:#A85400}
+.violet{--tint:#EFECFD;--accent:#5A43CC}
+.green{--tint:#E2F4E9;--accent:#127443}
+.azure{--tint:#E5ECFF;--accent:#2A45CF}
+.rose{--tint:#FBE9F0;--accent:#B02E63}
 
 /* opening */
 .hero{padding:clamp(2.5rem,5vw,4rem) 0 clamp(3rem,6vw,5rem)}
@@ -91,20 +103,20 @@ nav{display:flex;gap:clamp(1.1rem,2.4vw,1.9rem)}
 .why{border-top:1px solid var(--line)}
 .why summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0;font-family:var(--serif);font-size:1.125rem;line-height:1.35;color:var(--ink)}
 .why summary::-webkit-details-marker{display:none}
-.why summary::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(var(--blue),var(--blue)) center/100% 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) center/1.5px 100% no-repeat;transition:transform .25s}
+.why summary::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(var(--accent),var(--accent)) center/100% 2px no-repeat,linear-gradient(var(--accent),var(--accent)) center/2px 100% no-repeat;transition:transform .25s}
 .why[open]>summary::after{transform:rotate(45deg)}
-.why summary:hover{color:var(--blue)}
+.why summary:hover{color:var(--accent)}
 .why>p{font-size:.9688rem;padding:0 2rem 1.1rem 0}
 .why .why{margin-left:1.25rem}
 .chain{border-bottom:1px solid var(--line);margin-top:1.5rem}
 
 /* work */
 .head{margin-bottom:clamp(2rem,4vw,3rem)}
-.fig{background:var(--panel);border-radius:14px}
+.fig{background:var(--tint);border-radius:14px}
 .feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-bottom:clamp(4rem,8vw,6rem)}
 .feature h3{font-size:1.5rem}
 .desc{margin-top:.6rem}
-.tech{font-size:.875rem;color:var(--soft);margin-top:.75rem}
+.tech{font-size:.875rem;font-weight:500;color:var(--accent);margin-top:.75rem}
 .feature .row,.pair .row.after{margin-top:1.4rem}
 .ring{position:relative;aspect-ratio:1/.86;display:grid;place-items:center}
 .ring svg{position:absolute;inset:0;width:100%;height:100%}
@@ -120,17 +132,19 @@ nav{display:flex;gap:clamp(1.1rem,2.4vw,1.9rem)}
 .refs li+li{border-top:1px solid var(--line)}
 .refs b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .refs small{display:flex;justify-content:space-between;gap:1rem;font-size:.8125rem;color:var(--soft)}
-.refs em{font-style:normal;font-weight:500;color:var(--blue)}
+.refs em{font-style:normal;font-weight:500;color:#127443}
 .refs .no em{color:var(--orange)}
 .refs .no b{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--orange)}
 .slots{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;padding-top:7rem}
 .slot{height:4.5rem;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.55rem;font-size:.8125rem;color:var(--soft);white-space:nowrap;transition:background .25s,color .25s}
-.slot.taken{background:var(--blue);color:#fff;box-shadow:none}
+.slot.taken{background:var(--accent);color:#fff;box-shadow:none}
 .team{position:absolute;top:.25rem;width:2.125rem;height:2.125rem;margin-left:-1.0625rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.875rem;font-weight:500;transition:transform .55s cubic-bezier(.5,0,.25,1),background .2s,color .2s}
-.team.won{background:#fff;color:var(--blue)}
+.team.won{background:#fff;color:var(--accent)}
 .team.lost{background:var(--orange)}
 .rest{list-style:none;margin-top:clamp(4rem,8vw,6rem);border-top:1px solid var(--line)}
-.rest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) auto;gap:.3rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rest h3{display:flex;align-items:center;gap:.8rem}
+.rest svg{flex:none;width:2.25rem;height:2.25rem;padding:.5rem;border-radius:9px;background:var(--tint);fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) auto;gap:.3rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line);align-items:center}
 .rest h3{font-size:1.0625rem}
 .rest p{font-size:.9688rem}
 
@@ -139,6 +153,21 @@ nav{display:flex;gap:clamp(1.1rem,2.4vw,1.9rem)}
 .tint .why,.tint .chain{border-color:#D9DDE7}
 .studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2.5rem,6vw,5rem)}
 .studies h3{font-size:1.25rem;margin-bottom:.7rem}
+.studies .demo{height:24.5rem;padding:0;overflow:hidden}
+.studies .demo .row{padding:0 1.25rem 1.25rem;flex-wrap:wrap}
+.studies .demo .row span{flex:1 1 9rem;min-height:2.8em;display:flex;align-items:center;color:var(--ink)}
+.studies .demo>svg{flex:1;min-height:0;width:100%;display:block}
+#road{cursor:copy;touch-action:manipulation}
+.shapes{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1.6fr;gap:1rem;padding:1.25rem 1.25rem .9rem;align-items:center}
+.shapes svg{display:block;width:100%;height:100%;overflow:visible}
+.ref{position:relative;height:100%;max-height:15rem;display:grid;place-items:center}
+.ref svg{max-width:11rem}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;height:100%;max-height:16rem}
+.picks button{background:#fff;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,#fff);padding:.6rem;min-height:0;transition:box-shadow .15s}
+.picks button:hover{box-shadow:0 0 0 2px var(--accent)}
+.picks button.right{box-shadow:0 0 0 2px #127443;background:#EAF7EF}
+.picks button.wrong{box-shadow:0 0 0 2px var(--orange);background:#FFF1EA}
+.studies .why+.why{margin-left:0}
 .state{font-size:.875rem;color:var(--soft);margin-top:.9rem}
 .think{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem clamp(2.5rem,7vw,6rem);align-items:start}
 .quote{display:grid}
@@ -210,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
         <h1>Why does it work?</h1>
         <p class="lead">I’m <b>Nafis Kamal</b>, a computer science student who builds full-stack products and likes to understand them all the way down.</p>
         <div class="row">
-          <a class="btn" href="cv.pdf" download>Download CV</a>
+          <a class="btn main" href="cv.pdf" download>Download CV</a>
           <a class="btn ghost" href="#work">See my work</a>
         </div>
         <dl class="facts">
@@ -238,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
   <section id="work" style="padding-top:clamp(2rem,4vw,3rem)">
     <div class="wrap">
       <h2 class="head">What have I actually shipped?</h2>
-      <article class="feature">
+      <article class="feature amber">
         <div class="fig ring" id="ring">
           <svg viewBox="-250 -215 500 430" aria-hidden="true"></svg>
           <div class="c">
@@ -264,7 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
       </article>
 
       <div class="pair">
-        <article>
+        <article class="violet">
           <div class="fig demo">
             <ul class="refs" id="refs">
               <li data-r="Found on arXiv"><b>Attention Is All You Need</b><small>Vaswani et al., 2017<em></em></small></li>
@@ -287,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
         </details></div>
           <div class="row after"><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/ScholarMate" target="_blank" rel="noopener">ScholarMate on GitHub</a></div>
         </article>
-        <article>
+        <article class="green">
           <div class="fig demo">
             <div class="slots" id="slots" aria-hidden="true">
               <div class="slot">4 pm</div><div class="slot">5 pm</div><div class="slot">6 pm</div><div class="slot">7 pm</div><div class="slot">8 pm</div><div class="slot">9 pm</div>
@@ -311,9 +340,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
         </article>
       </div>
       <ul class="rest">
-      <li><h3>PlantWise</h3><p>Identifies plant diseases from a photo and suggests treatments, with a blog for sharing farming knowledge. Python and Django.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener" aria-label="PlantWise on GitHub">GitHub</a></li>
-      <li><h3>Personal Finance Tracker</h3><p>Tracks income and expenses by category, with monthly summaries and charts of spending over time. Python.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener" aria-label="Personal Finance Tracker on GitHub">GitHub</a></li>
-      <li><h3>Banking Management GUI</h3><p>A desktop banking simulation: open an account, deposit, withdraw and check a balance. A study in object design.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener" aria-label="Banking Management GUI on GitHub">GitHub</a></li>
+      <li class="green"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 10 10 4 20 4c0 10-5 15-13 14M5 20c1-4 4-7 8-9"/></svg>PlantWise</h3><p>Identifies plant diseases from a photo and suggests treatments, with a blog for sharing farming knowledge. Python and Django.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener" aria-label="PlantWise on GitHub">GitHub</a></li>
+      <li class="violet"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 5-7"/></svg>Personal Finance Tracker</h3><p>Tracks income and expenses by category, with monthly summaries and charts of spending over time. Python.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener" aria-label="Personal Finance Tracker on GitHub">GitHub</a></li>
+      <li class="amber"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 4l9 5.500M4 20h16M6 10v7M12 10v7M18 10v7"/></svg>Banking Management GUI</h3><p>A desktop banking simulation: open an account, deposit, withdraw and check a balance. A study in object design.</p><a class="link" href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener" aria-label="Banking Management GUI on GitHub">GitHub</a></li>
     </ul>
     </div>
   </section>
@@ -322,11 +351,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
     <div class="wrap">
       <h2 class="head">What am I still trying to figure out?</h2>
       <div class="studies">
-        <article>
+        <article class="azure">
+          <div class="fig demo">
+            <svg id="road" viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            <div class="row"><button class="btn" type="button" id="untangle">Untangle the route</button><button class="btn ghost" type="button" id="shuffle">Shuffle</button><span id="roadsay" role="status"></span></div>
+          </div>
           <h3>Where should a nationwide delivery network put its warehouses?</h3>
           <p>A last-mile delivery system for all of Bangladesh, modelled on a large operator in Dhaka that handles thousands of deliveries a day. How many warehouses should it add beyond the Dhaka hub, where do they matter most, and how should solar-charged electric trucks be routed? We optimize for cost and distance, not time alone.</p>
           <p class="state">Capstone research, team of four, moving into data collection</p>
-          <div class="chain"><details class="why"><summary>Why do the warehouses on the map settle where they do?</summary>
+          <div class="chain"><details class="why"><summary>Why does untangling save the truck?</summary>
+          <p>The truck leaves on one charge. Wherever a route crosses itself, two legs can be swapped for two that don’t cross, and the total always gets shorter. Remove every crossing and the same battery goes further.</p>
+        </details><details class="why"><summary>Why do the warehouses on the map settle where they do?</summary>
           <p>The <a href="#top">map at the top</a> is a toy version of this question. Each district picks its nearest warehouse, then each warehouse moves to the middle of the districts that picked it. Repeat until nobody switches, from many starting points, and keep the shortest.</p>
           <details class="why"><summary>Why isn’t that the answer?</summary>
             <p>It measures straight lines and counts every district once. Real trucks follow roads, wait at rivers and run out of charge, and real demand is uneven.</p>
@@ -336,10 +371,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
           </details>
         </details></div>
         </article>
-        <article>
+        <article class="rose">
+          <div class="fig demo">
+            <div class="shapes">
+              <div class="ref"><svg id="refshape" viewBox="-60 -60 120 120" aria-hidden="true"></svg></div>
+              <div class="picks" id="picks" role="group" aria-label="Four outlines. One matches the shape on the left."></div>
+            </div>
+            <div class="row"><button class="btn" type="button" id="newshape">New shape</button><span id="shapesay" role="status">Which outline on the right is the same shape?</span></div>
+          </div>
           <h3>Does a fix for vision-language models hold up in the real world?</h3>
-          <p>These models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (Shahgir et al., 2026) addresses it. We ask whether it still holds on fine-grained, real-world problems, starting with a small model and scaling up with LoRA.</p>
+          <p>These models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (<a href="https://arxiv.org/abs/2604.02486" target="_blank" rel="noopener">Shahgir et al., 2026</a>) addresses it. We ask whether it still holds on fine-grained, real-world problems, starting with a small model and scaling up with LoRA.</p>
           <p class="state">Proposal stage, with two coauthors</p>
+          <div class="chain"><details class="why"><summary>Why would a model struggle with this?</summary>
+            <p>Because the shape has no name. The paper found that models match things much better when language has a word for them, as if they compare the words and not the pictures.</p>
+            <details class="why"><summary>Why not just give it a name?</summary>
+              <p>That helps, even with an arbitrary name. But the paper found that fine-tuning on the task itself generalizes better, without leaning on words.</p>
+              <details class="why"><summary>Why test that again?</summary>
+                <p>Because clean test shapes are not the world. We want to know if the fix survives fine-grained, real problems.</p>
+              </details>
+            </details>
+          </details></div>
         </article>
       </div>
     </div>
@@ -369,9 +420,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem
         <dl class="nums"><div><dt>problems solved</dt><dd>200+</dd></div><div><dt>day streak</dt><dd>120</dd></div></dl>
       </div>
       <div class="field" id="field">
-        <div><p><span>Easy</span><span>150 of 250</span></p><canvas data-n="150" data-of="250" aria-hidden="true"></canvas></div>
-        <div><p><span>Medium</span><span>100 of 350</span></p><canvas data-n="100" data-of="350" aria-hidden="true"></canvas></div>
-        <div><p><span>Hard</span><span>15 of 150</span></p><canvas data-n="15" data-of="150" aria-hidden="true"></canvas></div>
+        <div><p><span>Easy</span><span>150 of 250</span></p><canvas data-n="150" data-c="#127443" data-of="250" aria-hidden="true"></canvas></div>
+        <div><p><span>Medium</span><span>100 of 350</span></p><canvas data-n="100" data-c="#C27803" data-of="350" aria-hidden="true"></canvas></div>
+        <div><p><span>Hard</span><span>15 of 150</span></p><canvas data-n="15" data-c="#C2410C" data-of="150" aria-hidden="true"></canvas></div>
       </div>
     </div></div>
   </section>
@@ -553,10 +604,10 @@ $('#contact').addEventListener('pointermove',e=>{const r=deep.getBoundingClientR
 /* ---------- practice: one stitch per problem ---------- */
 function drawField(){
   for(const c of $$('#field canvas')){
-    const n=+c.dataset.n,of=+c.dataset.of,w=c.parentNode.clientWidth,cols=w<520?25:50,p=w/cols,rh=15;
+    const n=+c.dataset.n,hue=c.dataset.c,of=+c.dataset.of,w=c.parentNode.clientWidth,cols=w<520?25:50,p=w/cols,rh=15;
     c.style.height=Math.ceil(of/cols)*rh+'px';const s=fit(c,w),g=c.getContext('2d');g.scale(s,s);g.lineCap='round';
     for(let i=0;i<of;i++){const x=(i%cols+.5)*p,y=((i/cols|0)+.5)*rh,done=i<n;
-      g.strokeStyle=done?'#2A45CF':'#CDD2DE';g.lineWidth=done?1.5:1.2;g.beginPath();
+      g.strokeStyle=done?hue:'#B4BBCB';g.lineWidth=done?1.8:1.2;g.beginPath();
       if(done){g.moveTo(x,y-4.5);g.lineTo(x,y+4.5)}else{g.moveTo(x-2,y);g.lineTo(x+2,y)}g.stroke()}
   }
 }
@@ -578,16 +629,16 @@ seen(sea,v=>{visible=v;if(v)wake()});
 /* ---------- Aizaah: 24 distributors around one site ---------- */
 const svg=$('#ring svg'),mk=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);svg.append(e);return e};
 const nodes=Array.from({length:24},(_,i)=>{const a=(i*15-90)*Math.PI/180,x=Math.cos(a)*205,y=Math.sin(a)*182;
-  return{x,y,line:mk('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#CBD1DE'})}});
-for(const n of nodes)n.dot=mk('circle',{cx:n.x,cy:n.y,r:5,fill:'#fff',stroke:'#8A93A8','stroke-width':1.5});
-const parcel=mk('circle',{r:4.5,fill:'#2A45CF',opacity:0});
+  return{x,y,line:mk('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#E3C79C'})}});
+for(const n of nodes)n.dot=mk('circle',{cx:n.x,cy:n.y,r:5,fill:'#fff',stroke:'#B9762B','stroke-width':1.5});
+const parcel=mk('circle',{r:4.5,fill:'#A85400',opacity:0});
 let turn=2;
 $('#order').onclick=async e=>{
   const b=e.currentTarget,n=nodes[turn],say=$('#ringsay');b.disabled=true;turn=(turn+7)%24;
-  n.dot.setAttribute('stroke','#2A45CF');n.line.setAttribute('stroke','#2A45CF');say.textContent='A distributor signs in';
+  n.dot.setAttribute('stroke','#A85400');n.line.setAttribute('stroke','#A85400');say.textContent='A distributor signs in';
   await wait(900);say.textContent='The bulk order goes in';
   if(!calm&&parcel.animate)await parcel.animate([{transform:`translate(${n.x}px,${n.y}px)`,opacity:1},{transform:`translate(${n.x*.3}px,${n.y*.3}px)`,opacity:1}],{duration:850,easing:'cubic-bezier(.5,0,.3,1)'}).finished;
-  say.textContent='Order placed';n.dot.setAttribute('fill','#2A45CF');n.line.setAttribute('stroke','#CBD1DE');b.disabled=false;b.textContent='Place another';
+  say.textContent='Order placed';n.dot.setAttribute('fill','#A85400');n.line.setAttribute('stroke','#E3C79C');b.disabled=false;b.textContent='Place another';
 };
 
 /* ---------- ScholarMate: is it real? ---------- */
@@ -598,6 +649,103 @@ $('#check').onclick=async e=>{
   for(const x of li){await wait(600);x.querySelector('em').textContent=x.dataset.r;x.className=x.dataset.r[0]==='N'?'no':'yes'}
   $('#refsay').textContent='Two are real. One isn’t.';b.disabled=false;b.textContent='Check again';
 };
+
+/* ---------- delivery study: one truck, one charge ---------- */
+const NS='http://www.w3.org/2000/svg',el=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+(()=>{
+  const road=$('#road'),RANGE=1350,HUB=[250,158],say=$('#roadsay');
+  let stops=[],run=0,pos=0,rest=0,last=0,on=false,live=false;
+  const ok=el(road,'path',{fill:'none',stroke:'#2A45CF','stroke-width':2.5,'stroke-linejoin':'round'}),
+    flat=el(road,'path',{fill:'none',stroke:'#D9541A','stroke-width':2.5,'stroke-dasharray':'2 7','stroke-linecap':'round','stroke-linejoin':'round'}),
+    dots=el(road,'g',{}),hub=el(road,'g',{transform:`translate(${HUB})`}),truck=el(road,'g',{});
+  // the hub: a depot under its own sun
+  const rays=el(hub,'g',{stroke:'#E59A1C','stroke-width':2.5,'stroke-linecap':'round'});
+  for(let i=0;i<12;i++)el(rays,'line',{x1:0,x2:0,y1:-20,y2:-25,transform:`rotate(${i*30})`});
+  el(hub,'circle',{r:15,fill:'#FFC75A'});el(hub,'rect',{x:-6,y:-6,width:12,height:12,rx:2,fill:'#0F121C'});
+  const body=el(truck,'g',{});
+  el(body,'rect',{x:-12,y:-7,width:16,height:14,rx:2.5,fill:'#0F121C',stroke:'#fff','stroke-width':1.5});
+  el(body,'rect',{x:5,y:-5.5,width:7,height:11,rx:2,fill:'#0F121C',stroke:'#fff','stroke-width':1.5});
+  el(truck,'rect',{x:-15,y:-24,width:30,height:9,rx:3,fill:'#fff',stroke:'#0F121C','stroke-width':1.5});
+  const juice=el(truck,'rect',{x:-13,y:-22,width:26,height:5,rx:1.5});
+  const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),loop=()=>[HUB,...stops,HUB];
+  const length=p=>p.slice(1).reduce((t,q,i)=>t+d(p[i],q),0);
+  const at=x=>{const p=loop();for(let i=1;i<p.length;i++){const l=d(p[i-1],p[i]);if(x<=l||i===p.length-1){const t=l?Math.min(1,x/l):1;
+    return{x:p[i-1][0]+(p[i][0]-p[i-1][0])*t,y:p[i-1][1]+(p[i][1]-p[i-1][1])*t,a:Math.atan2(p[i][1]-p[i-1][1],p[i][0]-p[i-1][0])*57.3,i}}x-=l}};
+  const free=(x,y)=>[HUB,...stops].every((p,i)=>d(p,[x,y])>(i?44:58));
+  function show(){
+    const p=loop(),L=length(p),c=at(Math.min(L,RANGE)),line=q=>'M'+q.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join('L');
+    ok.setAttribute('d',line([...p.slice(0,c.i),[c.x,c.y]]));flat.setAttribute('d',L>RANGE?line([[c.x,c.y],...p.slice(c.i)]):'');
+    dots.replaceChildren();stops.forEach(q=>el(dots,'circle',{cx:q[0],cy:q[1],r:6,fill:'#fff',stroke:'#0F121C','stroke-width':2.5}));
+  }
+  const report=()=>{const n=Math.round(length(loop())/RANGE*100);
+    say.textContent=n>100?`Needs ${n}% of a charge. It won’t get home.`:`Home on ${n}% of a charge. Tap the map to add stops.`};
+  function step(now){
+    const dt=Math.min(50,now-last);last=now;const L=length(loop()),end=Math.min(L,RANGE);
+    if(rest>0){rest-=dt;if(rest<=0)pos=0}else{pos+=dt*.17;if(pos>=end){pos=end;rest=L>RANGE?1700:900}}
+    const c=at(pos),left=Math.max(0,1-pos/RANGE);
+    truck.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);
+    body.setAttribute('transform',`rotate(${Math.abs(c.a)>90?c.a+180:c.a}) scale(${Math.abs(c.a)>90?-1:1} 1)`);
+    juice.setAttribute('width',(26*left).toFixed(1));juice.setAttribute('fill',left>.3?'#1B8F54':'#D9541A');
+    rays.setAttribute('transform',`rotate(${(now/60)%360})`);
+    if(live&&!calm)requestAnimationFrame(step);else on=false;
+  }
+  const go=()=>{if(!on){on=true;last=performance.now();requestAnimationFrame(step)}};
+  function shuffle(n=10){
+    run++;let tries=0;do{stops=[];let g=0;while(stops.length<n&&g++<4000){const x=34+Math.random()*432,y=40+Math.random()*226;if(free(x,y))stops.push([x,y])}
+    }while(length(loop())<RANGE*1.2&&tries++<30);
+    pos=0;rest=0;show();report();go();
+  }
+  async function untangle(){
+    // 2-opt: find the two legs whose swap saves the most, reverse what lies between, repeat
+    const id=++run;$('#untangle').disabled=true;
+    for(;;){const p=loop();let gain=.01,I,J;
+      for(let i=1;i<p.length-2;i++)for(let j=i+1;j<p.length-1;j++){const g=d(p[i-1],p[i])+d(p[j],p[j+1])-d(p[i-1],p[j])-d(p[i],p[j+1]);if(g>gain){gain=g;I=i;J=j}}
+      if(!I)break;
+      stops=[...stops.slice(0,I-1),...stops.slice(I-1,J).reverse(),...stops.slice(J)];pos=0;rest=0;show();report();go();
+      await wait(330);if(id!==run)break}
+    $('#untangle').disabled=false;
+  }
+  $('#untangle').onclick=untangle;$('#shuffle').onclick=()=>shuffle();
+  road.addEventListener('click',e=>{                // drop a stop where you click
+    const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(road.getScreenCTM().inverse());
+    const x=clamp(q.x,20,480),y=clamp(q.y,34,282);if(stops.length>13||!free(x,y))return;
+    run++;stops.push([x,y]);pos=0;rest=0;show();report();go()});
+  seen(road,v=>{live=v;if(v)go()});shuffle();
+})();
+
+/* ---------- vision study: match a shape that has no name ---------- */
+(()=>{
+  const ref=$('#refshape'),picks=$('#picks'),say=$('#shapesay');let answer=0,shapes=[],done=false,turn=0;
+  const N=72,make=()=>{const h=[2,3,4,5].map(k=>[k,(.09+Math.random()*.1)*(k<4?1.25:.8),Math.random()*6.28]);
+    const a=Array.from({length:N},(_,i)=>{const t=i/N*Math.PI*2;return 1+h.reduce((s,[k,m,p])=>s+m*Math.cos(k*t+p),0)});
+    const m=Math.max(...a);return a.map(v=>v/m*50)};
+  // a near miss: the same shape with one stretch of its edge pushed in or out
+  const nudge=(s,c)=>{const sum=s.reduce((x,y)=>x+y)/N,dir=s[c]>sum?-1:1;return s.map((v,i)=>{let k=Math.abs(i-c);k=Math.min(k,N-k);return v+dir*13*Math.exp(-k*k/38)})};
+  const path=s=>{const p=s.map((v,i)=>[v*Math.cos(i/N*6.2832),v*Math.sin(i/N*6.2832)]);return'M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z'};
+  const trace=e=>{if(calm||!e.animate)return;const l=e.getTotalLength();e.animate([{strokeDasharray:l,strokeDashoffset:l,fillOpacity:0},{strokeDasharray:l,strokeDashoffset:0,fillOpacity:0,offset:.75},{strokeDasharray:l,strokeDashoffset:0,fillOpacity:1}],{duration:900,easing:'ease-in-out'})};
+  function deal(){
+    done=false;turn++;const base=make(),c=Math.random()*N|0;shapes=[0,1,2].map(i=>nudge(base,(c+i*24)%N));
+    answer=Math.random()*4|0;shapes.splice(answer,0,base);
+    ref.replaceChildren();picks.replaceChildren();
+    trace(el(ref,'path',{d:path(base),fill:'#F2B8CD',stroke:'#B02E63','stroke-width':2,'stroke-linejoin':'round'}));
+    shapes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Outline ${i+1}`);
+      const v=document.createElementNS(NS,'svg');v.setAttribute('viewBox','-56 -56 112 112');b.append(v);picks.append(b);
+      trace(el(v,'path',{d:path(s),fill:'none',stroke:'#0F121C','stroke-width':2.6,'stroke-linejoin':'round'}));b.onclick=()=>choose(i,b)});
+    say.textContent='Which outline on the right is the same shape?';
+  }
+  async function choose(i,b){
+    if(done)return;const id=turn;for(const o of ref.querySelectorAll('.try'))o.remove();
+    const right=i===answer,o=el(ref,'path',{d:path(shapes[i]),class:'try',fill:'none',stroke:right?'#127443':'#0F121C','stroke-width':3,'stroke-linejoin':'round'});
+    // lift the chosen outline off its card and lay it over the original
+    if(!calm&&o.animate){const f=b.getBoundingClientRect(),t=ref.getBoundingClientRect(),k=120/Math.min(t.width,t.height);
+      const x=(f.left+f.width/2-t.left-t.width/2)*k,y=(f.top+f.height/2-t.top-t.height/2)*k;
+      await o.animate([{transform:`translate(${x}px,${y}px) scale(.6)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.4,0,.2,1)'}).finished}
+    if(id!==turn)return;b.className=right?'right':'wrong';
+    if(right){done=true;say.textContent='A perfect fit. You compared the shapes, not their names.'}
+    else say.textContent='Close, but see where the edges part. Try another.';
+  }
+  $('#newshape').onclick=deal;deal();
+})();
 
 /* ---------- TurfSync: two teams, one slot ---------- */
 $('#race').onclick=async e=>{
