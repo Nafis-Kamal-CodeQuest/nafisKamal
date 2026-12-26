@@ -5,328 +5,600 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nafis Kamal – Software engineering student, Dhaka</title>
 <meta name="description" content="Nafis Kamal is a computer science student in Dhaka building Django and Python products. Open to software engineering internships.">
+<meta name="theme-color" content="#EEF2FC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nafis Kamal: why does it work?">
+<meta property="og:description" content="A computer science student in Dhaka who builds full-stack products and likes to understand them all the way down.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232338C4'/%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M9 11l2-4M14 6h5M22 8l1 4M21 16l-4 3'/%3E%3Cpath stroke='%23FF4B1F' d='M16 24v2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,300..700&display=swap" rel="stylesheet">
 <style>
-/* Concept: thought on paper, work in the terminal.
-   Light "paper" sections are where Nafis thinks. Dark panels are where he builds. */
+/* Concept: a descent. The page starts at the surface with a question and gets
+   deeper, in colour and in argument, with every section.
+   One mark, the stitch, draws everything: the map, the diagrams, the open question.
+   One typeface, two minds: Commissioner is a plain sans for the engineering and
+   grows chiselled flares (the FLAR axis) for the philosophy. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --paper:#EEF0EB; --ink:#161A22; --mute:#585F6D; --rule:#CBD0C8; --blue:#2338C4;
-  --deep:#0E1424; --deep2:#18213A; --on:#DCE3F2; --dim:#8D98B3; --glow:#9DB2FF;
-  --serif:'Newsreader',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.15rem;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.deep :focus-visible{outline-color:var(--glow)}
+:root{--ink:#0B1038;--blue:#2338C4;--hot:#FF4B1F;--gut:clamp(1.25rem,5vw,5rem)}
+.d0{--bg:#EEF2FC;--fg:var(--ink);--soft:#475078;--line:#C3CDEB}
+.d1{--bg:#D9E3FA;--fg:var(--ink);--soft:#3F4870;--line:#A9BAE8}
+.d2{--bg:#B9CAF6;--fg:var(--ink);--soft:#323B66;--line:#8199DE}
+.d3{--bg:#2338C4;--fg:#fff;--soft:#D3DCFF;--line:#6478EC}
+.d4{--bg:#182690;--fg:#fff;--soft:#C0CBFA;--line:#4659CB}
+.d5{--bg:#10195F;--fg:#fff;--soft:#B1BDF0;--line:#36459F}
+.d6{--bg:#090E33;--fg:#fff;--soft:#A9B5E6;--line:#2C3878}
+.d0,.d1,.d2,.d3,.d4,.d5,.d6{background:var(--bg);color:var(--fg)}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;background:#EEF2FC}
+body{font-family:'Commissioner',system-ui,sans-serif;font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2,h3,.flare{font-variation-settings:'FLAR' 100,'VOLM' 100;font-weight:600;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.6rem,6.6vw,6.2rem);max-width:13ch}
+h3{font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.05}
+p{max-width:36rem;text-wrap:pretty}
+.soft{color:var(--soft)}
+.band{padding:clamp(4.5rem,11vw,10rem) var(--gut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:.7rem 1.25rem;font-weight:500;text-decoration:none;line-height:1.3;border:2px solid var(--fg);transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn.line{background:transparent;color:var(--fg)}
+.btn.line:hover{background:var(--fg);color:var(--bg)}
+.btn:disabled{opacity:.4;pointer-events:none}
 
-/* nav */
-header{position:sticky;top:0;z-index:10;background:rgba(238,240,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:3.5rem}
-.logo{font-weight:500;text-decoration:none;font-size:1.1rem}
-nav{display:flex;gap:clamp(1rem,3vw,2rem)}
-nav a{font-family:var(--mono);font-size:.8rem;color:var(--mute);text-decoration:none}
-nav a:hover{color:var(--blue)}
+/* header takes the colour of whatever depth it is over */
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;height:4rem;padding:0 var(--gut);background:var(--bg);transition:background .35s,color .35s}
+header a{text-decoration:none;display:inline-block;padding:.6rem 0}
+header a:hover{text-decoration:underline}
+.logo{font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+nav{display:flex;gap:clamp(1rem,2.6vw,2.4rem);font-size:1rem}
 
-/* hero */
-.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3.5rem,8vw,6rem)}
-h1{font-weight:300;font-size:clamp(3.4rem,10.5vw,8.6rem);line-height:.94;letter-spacing:-.035em;font-variation-settings:'opsz' 72;margin-bottom:clamp(2rem,5vw,3.5rem)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.lead{font-size:1.4rem;line-height:1.55;max-width:30rem}
-.lead b{font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:1.25rem 1.75rem;align-items:center;margin-top:2rem}
-.btn{background:var(--ink);color:var(--paper);padding:.8rem 1.6rem;border-radius:2px;text-decoration:none;font-family:var(--mono);font-size:.85rem;font-weight:500;transition:background .15s}
-.btn:hover{background:var(--blue)}
-.link{font-family:var(--mono);font-size:.85rem;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:var(--rule)}
-.link:hover{text-decoration-color:var(--blue);color:var(--blue)}
+/* surface: the question */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:3vw;padding:0 var(--gut) 3.5rem;min-height:calc(100svh - 4rem);align-items:center}
+.ask{position:relative;z-index:2;pointer-events:none}
+.ask>*{pointer-events:auto}
+h1{font-size:min(12.4vw,23svh,13rem);line-height:.84;letter-spacing:-.05em;margin:0 0 clamp(1.8rem,4vh,3rem) -.04em;pointer-events:none}
+h1 span{display:block;white-space:nowrap}
+.lead{font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.5;max-width:29rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.8rem}
+.map{position:relative;height:min(calc(100svh - 6rem),60rem);min-height:34rem;aspect-ratio:475/665}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.hub{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;opacity:0;transition:opacity .4s;touch-action:none;cursor:grab;display:grid;place-items:center}
+.hub:active{cursor:grabbing}
+.hub::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--ink);transition:transform .15s}
+.hub:hover::before,.hub:focus-visible::before{transform:scale(1.25)}
+.hub.fixed{pointer-events:none}
+.hub.fixed::before{border-radius:0;width:16px;height:16px;box-shadow:0 0 0 5px var(--bg)}
+.hub span{position:absolute;left:36px;white-space:nowrap;font-weight:600;font-size:.95rem;line-height:1;background:var(--bg);padding:.25rem .45rem}
+.ready .hub,.ready .bay{opacity:1}
+.bay{position:absolute;left:-7%;bottom:-1.6rem;width:72%;opacity:0;transition:opacity .6s .2s}
+.km{font-size:clamp(2.4rem,min(3.7vw,6svh),3.8rem);line-height:.9;font-variant-numeric:tabular-nums}
+.bay p{font-size:.95rem;line-height:1.35;margin:.3rem 0 .7rem;max-width:19rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.tools .btn{padding:.5rem .8rem;font-size:.95rem;min-height:44px}
+.tools .sq{width:44px;padding:0;font-size:1.3rem;line-height:1}
 
-/* terminal panel */
-.term{background:var(--deep);color:var(--on);border-radius:4px;font-family:var(--mono);font-size:.88rem;line-height:1.8;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
-.term-bar{background:var(--deep2);padding:.55rem 1rem;color:var(--dim);font-size:.75rem}
-.term-body{padding:1.25rem 1.25rem 1.4rem}
-.l{opacity:0;animation:show .01s forwards;animation-delay:calc(var(--i)*.6s + .5s);display:block}
-.l.cmd::before{content:"$ ";color:var(--glow)}
-.l.out{color:var(--dim);padding-left:1.1rem;margin-bottom:.5rem}
-.l.out strong{color:var(--on);font-weight:500}
-.caret{display:inline-block;width:.55em;height:1.05em;background:var(--glow);vertical-align:-.2em;animation:blink 1.1s steps(1) infinite}
-@keyframes show{to{opacity:1}}
-@keyframes blink{50%{opacity:0}}
+/* "why?" chains: nested details, each one a layer further down */
+.why{margin-top:1.4rem;max-width:36rem}
+.why summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1.5rem 1fr;align-items:baseline;font-weight:600;font-size:1.2rem;line-height:1.35;padding:.45rem 0;font-variation-settings:'FLAR' 100,'VOLM' 100}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"";width:1rem;height:3px;border-radius:2px;background:var(--mark,var(--hot));transform:translateY(-.35em);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.why[open]>summary::before{transform:translateY(-.35em) rotate(90deg)}
+.why summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.why>p,.why .why{margin-left:1.5rem}
+.why .why{margin-top:.9rem}
+.why>p{color:var(--soft)}
 
-/* sections */
-section{padding:clamp(3.5rem,8vw,6rem) 0}
-h2{font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:2.5rem;max-width:20ch}
-.note{font-style:italic;color:var(--mute);font-size:1rem}
+/* work */
+.aiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem 6vw;align-items:center;margin-top:clamp(3rem,7vw,6rem)}
+.aiz h3{font-size:clamp(4rem,10vw,9.5rem);letter-spacing:-.05em;line-height:.85;margin:0 0 1.6rem -.04em}
+.aiz p+p{margin-top:1rem}
+.big{font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.4;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.8rem}
+.ring{position:relative;max-width:38rem;width:100%;margin:auto}
+.ring svg{display:block;width:100%;overflow:visible}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.9rem;pointer-events:none}
+.ring .c>*{pointer-events:auto}
+.ring .flare{font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.1;max-width:9em;min-height:2.2em;display:grid;place-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5rem clamp(3rem,8vw,9rem)}
+.pair h3{font-size:clamp(2.6rem,5vw,4.8rem);margin-left:-.03em}
+.pair .big{margin:1rem 0 0}
+.demo{margin:2.2rem 0;min-height:20rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
+.demo .links{margin:0;min-height:48px}
+.refs{list-style:none;display:grid;gap:1.1rem}
+.refs li{position:relative;line-height:1.35}
+.refs b{display:inline;font-weight:600;background:linear-gradient(var(--hot),var(--hot)) 0 56%/0 3px no-repeat;transition:background-size .5s}
+.refs li.no b{background-size:100% 3px}
+.refs small{display:block;font-size:1rem;color:var(--soft)}
+.refs em{font-style:normal;font-weight:600;color:var(--fg);visibility:hidden}
+.refs .yes em,.refs .no em{visibility:visible}
+.slots{position:relative;display:grid;grid-template-columns:repeat(6,1fr);height:13.5rem;align-items:end}
+.slot{text-align:center;font-size:.98rem;font-variant-numeric:tabular-nums}
+.slot i{display:block;height:7rem;width:4px;border-radius:2px;background:var(--ink);opacity:.35;margin:0 auto .6rem;transition:width .3s,opacity .3s}
+.slot.taken i{width:calc(100% - 10px);opacity:1;background:var(--blue)}
+.team{position:absolute;top:0;width:4.6rem;margin-left:-2.3rem;text-align:center;font-weight:600;font-size:.98rem;line-height:1.2;transition:transform .55s cubic-bezier(.5,0,.3,1)}
+.team::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--ink);margin:.35rem auto 0}
+.team.lost::after{background:var(--hot)}
+.team.snap{transition:none}
+.rest{margin-top:clamp(5rem,9vw,8rem);list-style:none;border-top:2px solid var(--ink)}
+.rest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:.4rem 3vw;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rest h3{font-size:clamp(1.4rem,2vw,1.8rem)}
 
-/* about */
-.about{border-top:1px solid var(--rule)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
-blockquote{font-style:italic;font-weight:300;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.3;letter-spacing:-.01em;border-left:2px solid var(--blue);padding-left:1.5rem}
-blockquote cite{display:block;margin-top:1.25rem;font-size:.95rem;font-style:normal;color:var(--mute);letter-spacing:0}
-.prose p{max-width:34rem;margin-bottom:1.3rem;color:#2A303C}
-.prose p:last-child{margin-bottom:0}
-
-/* work (dark band) */
-.deep{background:var(--deep);color:var(--on)}
-.deep h2{color:#fff}
-.deep .note{color:var(--dim)}
-details{border-top:1px solid #26304D}
-details:last-of-type{border-bottom:1px solid #26304D}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:1.5rem;align-items:baseline;padding:1.4rem 0}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--mono);color:var(--glow);font-size:1.2rem;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-.p-title{font-size:1.35rem;font-weight:500;color:#fff;line-height:1.3}
-.p-short{font-size:1rem;color:var(--dim);line-height:1.5}
-summary:hover .p-title{color:var(--glow)}
-.p-body{padding:0 0 2rem;max-width:44rem}
-.p-body p{font-size:1.05rem;color:#BAC3D8;margin-bottom:1.2rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
-.tags span{font-family:var(--mono);font-size:.74rem;color:var(--glow);border:1px solid #2E3A5E;border-radius:2px;padding:.15rem .6rem}
-.p-body a{font-family:var(--mono);font-size:.85rem;color:var(--glow)}
-.live{font-family:var(--mono);font-size:.78rem;color:var(--glow);display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
-.live::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--glow)}
-.feature{border-left:2px solid var(--glow);padding-left:clamp(1rem,3vw,2rem);margin-bottom:3rem}
-.feature summary{padding-top:0}
+/* research and thinking */
+.d3{--mark:#fff}.d4{--mark:#fff}
+.studies{display:grid;grid-template-columns:1.25fr 1fr;gap:4.5rem clamp(3rem,9vw,10rem);margin-top:clamp(3rem,7vw,6rem);align-items:start}
+.studies h3+p{margin-top:1.4rem}
+.studies p+p{margin-top:.9rem}
+.studies article:first-child h3{font-size:clamp(2.2rem,4.3vw,4.2rem)}
+.studies article:last-child{padding-top:clamp(0rem,8vw,8rem)}
+.state{font-weight:600}
+.quote{display:grid;margin-top:clamp(3rem,6vw,5rem)}
+.quote>*{grid-area:1/1;transition:opacity .35s}
+.human{font-size:clamp(2.1rem,5.6vw,5.4rem);line-height:1.02;max-width:19ch}
+.machine{font-weight:300;font-size:clamp(1.02rem,2.35vw,2.3rem);line-height:1.45;letter-spacing:.02em;font-variant-numeric:tabular-nums;word-spacing:.25em;max-width:46ch;opacity:0;visibility:hidden}
+.asm .machine{opacity:1;visibility:visible}.asm .human{opacity:0;visibility:hidden}
+.cite{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;margin-top:2rem}
+.creed{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(3rem,8vw,9rem);margin-top:clamp(4rem,8vw,7rem)}
 
 /* practice */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#26304D;border-radius:4px;overflow:hidden;margin-bottom:2rem}
-.stat{background:var(--deep);color:var(--on);padding:1.6rem 1.5rem}
-.stat b{display:block;font-weight:300;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
-.bars{max-width:40rem}
-.bar{display:grid;grid-template-columns:5.5rem 1fr 5rem;gap:1rem;align-items:center;font-family:var(--mono);font-size:.8rem;color:var(--mute);margin-bottom:.8rem}
-.bar i{display:block;height:6px;background:var(--rule);border-radius:3px;position:relative}
-.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:3px}
-.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:3rem 6vw;align-items:end}
+.prac h2{font-size:clamp(2.2rem,4vw,3.8rem);grid-column:1}
+.prac .big{margin-top:1.4rem}
+.field{display:grid;gap:1.6rem}
+.field canvas{display:block;width:100%}
+.field p{display:flex;justify-content:space-between;max-width:none;font-variant-numeric:tabular-nums;margin-bottom:.3rem}
 
-/* research */
-.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);margin-bottom:2.5rem}
-.paper{border-top:2px solid var(--ink);padding-top:1.5rem}
-.status{font-family:var(--mono);font-size:.78rem;color:var(--blue);margin-bottom:1rem;line-height:1.5}
-.paper h3{font-weight:500;font-size:clamp(1.35rem,2.2vw,1.65rem);line-height:1.25;letter-spacing:-.01em;margin-bottom:1rem}
-.paper p{color:#2A303C;font-size:1.08rem;margin-bottom:1.3rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chips span{font-family:var(--mono);font-size:.74rem;color:var(--mute);border:1px solid var(--rule);border-radius:2px;padding:.15rem .6rem}
+/* the bottom: an open question */
+.end{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:2rem}
+.end canvas{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);height:min(86%,54rem);aspect-ratio:475/665}
+.end>*:not(canvas){position:relative;z-index:1}
+.mail{display:inline-block;font-size:clamp(1.35rem,3.1vw,2.9rem);font-weight:500;letter-spacing:-.025em;margin-top:2.5rem;text-decoration-thickness:2px;text-decoration-color:var(--hot)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:5rem;color:var(--soft)}
 
-/* contact */
-.contact{border-top:1px solid var(--rule)}
-.mail{display:inline-block;font-size:clamp(1.5rem,4.6vw,3.4rem);font-weight:300;letter-spacing:-.025em;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.2em;text-decoration-thickness:2px;word-break:break-all}
-.mail:hover{color:var(--blue);text-decoration-color:var(--blue)}
-.elsewhere{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:2.5rem}
-footer{border-top:1px solid var(--rule);padding:1.5rem 0;font-size:.95rem;color:var(--mute)}
-
-@media(max-width:820px){
-  .hero-grid,.about-grid,.research-grid{grid-template-columns:1fr}
-  summary{grid-template-columns:1fr auto;gap:.4rem 1rem}
-  .p-short{grid-column:1}
-  summary::after{grid-row:1;grid-column:2}
-  .stats{grid-template-columns:1fr}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:2.5rem}
+  h1{font-size:min(24vw,11rem)}
+  .map{width:100%;height:auto;min-height:0;margin:3rem auto 0;max-width:36rem}
+  .bay{position:static;width:auto}
+  .map{aspect-ratio:auto}
+  .map canvas{position:static;display:block;height:auto;aspect-ratio:475/665}
+  .aiz,.pair,.studies,.creed,.prac{grid-template-columns:1fr}
+  .studies article:last-child{padding-top:0}
+  .demo{min-height:0}
+  .rest li{grid-template-columns:1fr}
+  .end canvas{height:auto;width:72%;right:-8%;top:34%;opacity:.55}
+  .end h2{padding-top:0}
 }
-@media(max-width:480px){nav a:nth-child(4){display:none}.bar{grid-template-columns:4.5rem 1fr 4rem}}
-@media(prefers-reduced-motion:reduce){.l{opacity:1;animation:none}.caret{animation:none}html{scroll-behavior:auto}summary::after{transition:none}}
+@media(max-width:560px){nav .m{display:none}.band{padding-block:5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">Nafis Kamal</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#research">Research</a>
-      <a href="#about">Thinking</a>
-      <a href="#practice">Practice</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<header class="d0" id="bar">
+  <a class="logo" href="#top">Nafis Kamal</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a class="m" href="#thinking">Thinking</a>
+    <a class="m" href="#practice">Practice</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
-  <div class="hero wrap">
-    <h1>Why does<br>it work?</h1>
-    <div class="hero-grid">
-      <div>
-        <p class="lead">I’m <b>Nafis Kamal</b>, a computer science student in Dhaka. I build full-stack products and I like to understand them all the way down. I’m looking for a software engineering internship.</p>
-        <div class="cta">
-          <a class="btn" href="cv.pdf" download>Download CV</a>
-          <a class="link" href="#work">See what I’ve built</a>
-        </div>
-      </div>
-      <div class="term" role="img" aria-label="Terminal showing: Nafis Kamal, CSE undergraduate at North South University. Stack: Python, Django, Java, C, SQL, REST. Status: open to internships.">
-        <div class="term-bar">nafis@dhaka ~</div>
-        <div class="term-body" aria-hidden="true">
-          <span class="l cmd" style="--i:0">whoami</span>
-          <span class="l out" style="--i:1"><strong>Nafis Kamal</strong>, CSE undergraduate, North South University</span>
-          <span class="l cmd" style="--i:2">stack</span>
-          <span class="l out" style="--i:3">Python, Django, Java, C, SQL, REST</span>
-          <span class="l cmd" style="--i:4">status</span>
-          <span class="l out" style="--i:5">open to internships<br>shipped a live client site with 24 distributors</span>
-          <span class="l cmd" style="--i:6"><span class="caret"></span></span>
-        </div>
+
+  <!-- SURFACE -->
+  <section class="hero d0" data-d="d0">
+    <div class="ask">
+      <h1><span>Why </span><span>does it </span><span>work?</span></h1>
+      <p class="lead">I’m <b>Nafis Kamal</b>, a computer science student in Dhaka. I build full-stack products and I like to understand them all the way down. I’m looking for a software engineering internship.</p>
+      <div class="cta">
+        <a class="btn" href="cv.pdf" download>Download CV</a>
+        <a href="#work">See what I’ve built</a>
       </div>
     </div>
-  </div>
+    <div class="map" id="map" role="group" aria-label="Interactive map of Bangladesh. Move the warehouses to shorten the average distance to its 64 districts.">
+      <canvas id="sea" aria-hidden="true"></canvas>
+      <div class="bay">
+        <div class="km flare"><span id="km">–</span> km</div>
+        <p>from the average district to its nearest warehouse. Drag a round one to move it.</p>
+        <div class="tools">
+          <button class="btn" id="solve" type="button">Find better spots</button>
+          <button class="btn line sq" id="less" type="button" aria-label="Remove a warehouse">−</button>
+          <button class="btn line sq" id="more" type="button" aria-label="Add a warehouse">+</button>
+        </div>
+        <div class="vh" role="status" id="say"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- WORK -->
-  <section class="deep" id="work">
-    <div class="wrap">
-      <h2>What have I actually shipped?</h2>
-
-      <div class="feature">
-        <div class="live">Live in production</div>
-        <details open>
-          <summary>
-            <span class="p-title">Aizaah: product showcase and ordering platform</span>
-            <span class="p-short">A paid client project for an FMCG company. 24 distributors sign in and place bulk orders.</span>
-          </summary>
-          <div class="p-body">
-            <p>Built for Aizaah as a contracted project, with requirements gathered directly from the client. Products load from a Django backend instead of static pages. The site includes a login system, product uploads, and discount ads, and it runs in production with SSL.</p>
-            <div class="tags"><span>Django</span><span>Python</span><span>Client project</span><span>Deployment</span><span>SSL</span></div>
-            <a href="https://aizahfood.net" target="_blank" rel="noopener">Visit aizahfood.net</a>
-          </div>
+  <section class="band d1" id="work" data-d="d1">
+    <h2>What have I actually shipped?</h2>
+    <div class="aiz">
+      <div>
+        <h3>Aizaah</h3>
+        <p class="big">A product showcase and ordering platform for an FMCG company. It’s a paid client project, live in production, and 24 distributors use it to place bulk orders.</p>
+        <p class="soft">Django and Python, with a login system, product uploads, discount ads and SSL.</p>
+        <div class="links"><a class="btn" href="https://aizahfood.net" target="_blank" rel="noopener">Visit aizahfood.net</a></div>
+        <details class="why"><summary>Why does a showcase need a backend?</summary>
+          <p>Because the catalogue changes. Products load from Django, so adding one is an upload, not an edit to the page.</p>
+          <details class="why"><summary>Why make distributors sign in?</summary>
+            <p>Because a bulk order has to belong to someone. Signing in ties it to one of 24 names.</p>
+            <details class="why"><summary>Why those features and not others?</summary>
+              <p>Because the client said so. I gathered the requirements from them directly, before building.</p>
+            </details>
+          </details>
         </details>
       </div>
-
-      <details>
-        <summary>
-          <span class="p-title">ScholarMate</span>
-          <span class="p-short">Offline-first AI research workspace with RAG search, chat, and verified citations.</span>
-        </summary>
-        <div class="p-body">
-          <p>Built as a CSE299 capstone at North South University for web, Android, iOS, and Windows via Flutter. One RAG pipeline powers semantic search, AI chat, auto-tagging, and citation generation. Citations are verified against CrossRef and arXiv. The backend uses FastAPI, Supabase, and a local SQLite vector store, with Groq for cloud LLM calls.</p>
-          <div class="tags"><span>Flutter</span><span>FastAPI</span><span>Supabase</span><span>RAG</span><span>Python</span></div>
-          <a href="https://github.com/Nafis-Kamal-CodeQuest/ScholarMate" target="_blank" rel="noopener">View on GitHub</a>
+      <div class="ring" id="ring">
+        <svg viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+        <div class="c">
+          <div class="flare" id="ringsay" role="status">24 distributors, one site</div>
+          <button class="btn" type="button" id="order">Place an order</button>
         </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="p-title">TurfSync</span>
-          <span class="p-short">Sports turf booking for the Dhaka market, with a backend-first Django build.</span>
-        </summary>
-        <div class="p-body">
-          <p>A booking platform where a Django backend handles the booking logic, paired with a conversion-focused landing page in HTML, CSS, JS, and Tailwind. I put architecture ahead of frontend polish here, and it is being prepared for deployment with a live database.</p>
-          <div class="tags"><span>Django</span><span>Python</span><span>Tailwind CSS</span><span>REST API</span></div>
-          <a href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="p-title">PlantWise</span>
-          <span class="p-short">Plant disease detection with treatment suggestions, plus a farming blog.</span>
-        </summary>
-        <div class="p-body">
-          <p>Uses image processing and machine learning to identify plant diseases and suggest treatments. It stores user data and predictions in SQLite, and includes a blogging platform for sharing agriculture knowledge. Built to help farmers and plant enthusiasts decide faster.</p>
-          <div class="tags"><span>Python</span><span>Django</span><span>SQLite</span><span>Machine learning</span></div>
-          <a href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="p-title">Personal Finance Tracker</span>
-          <span class="p-short">Desktop tracker for income, expenses, and spending trends.</span>
-        </summary>
-        <div class="p-body">
-          <p>Categorized transaction tracking, monthly summaries, and charts that show spending patterns over time. Designed to stay simple and clear.</p>
-          <div class="tags"><span>Python</span><span>Tkinter</span><span>Pandas</span><span>CSV</span></div>
-          <a href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="p-title">Banking Management GUI</span>
-          <span class="p-short">Desktop banking simulation with persistent, serialized accounts.</span>
-        </summary>
-        <div class="p-body">
-          <p>Simulates account creation, deposits, withdrawals, and balance checks. Account data is serialized so it persists between sessions. A study in structured object design and careful data handling.</p>
-          <div class="tags"><span>Python</span><span>Tkinter</span><span>Serialization</span><span>OOP</span></div>
-          <a href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-      </details>
+      </div>
     </div>
+  </section>
+
+  <section class="band d2" data-d="d2" aria-label="More projects">
+    <div class="pair">
+      <article>
+        <h3>ScholarMate</h3>
+        <p class="big">An offline-first AI research workspace that checks its own citations.</p>
+        <div class="demo">
+          <ul class="refs" id="refs">
+            <li data-r="Found on arXiv"><b>Attention Is All You Need</b><small>Vaswani et al., 2017. <em></em></small></li>
+            <li data-r="No such paper"><b>Deep Recall Networks for Honest Machines</b><small>Harlow et al., 2021. <em></em></small></li>
+            <li data-r="Found on arXiv"><b>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</b><small>Lewis et al., 2020. <em></em></small></li>
+          </ul>
+          <div class="links"><button class="btn" type="button" id="check">Check the citations</button><span id="refsay" role="status">One of these is invented.</span></div>
+        </div>
+        <p class="soft">My CSE299 capstone at North South University, for web, Android, iOS and Windows. Flutter, FastAPI, Supabase and a local SQLite vector store.</p>
+        <details class="why"><summary>Why check the citations?</summary>
+          <p>A language model can write a reference that looks perfect and doesn’t exist. So each one is looked up in CrossRef and arXiv.</p>
+          <details class="why"><summary>Why would it invent one?</summary>
+            <p>It is built to continue text plausibly. Plausible and true are different things.</p>
+            <details class="why"><summary>Why use one at all, then?</summary>
+              <p>Because it can be made to read first. One retrieval pipeline finds the relevant passages in your own papers, and search, chat, tagging and citations all start from those.</p>
+            </details>
+          </details>
+        </details>
+        <div class="links"><a href="https://github.com/Nafis-Kamal-CodeQuest/ScholarMate" target="_blank" rel="noopener">ScholarMate on GitHub</a></div>
+      </article>
+      <article>
+        <h3>TurfSync</h3>
+        <p class="big">Sports turf booking for Dhaka, where a slot can only be sold once.</p>
+        <div class="demo">
+          <div class="slots" id="slots" aria-hidden="true">
+            <div class="slot"><i></i>4 pm</div><div class="slot"><i></i>5 pm</div><div class="slot"><i></i>6 pm</div><div class="slot"><i></i>7 pm</div><div class="slot"><i></i>8 pm</div><div class="slot"><i></i>9 pm</div>
+            <div class="team" style="left:12%">Team A</div><div class="team" style="left:88%">Team B</div>
+          </div>
+          <div class="links"><button class="btn" type="button" id="race">Both book 7 pm</button><span id="racesay" role="status">At the same instant.</span></div>
+        </div>
+        <p class="soft">Backend first: Django handles the booking logic, with a Tailwind landing page in front. Being prepared for deployment.</p>
+        <details class="why"><summary>Why can’t both teams get it?</summary>
+          <p>Each booking runs inside a database transaction. The first one goes through. The second finds the slot taken and is told so.</p>
+          <details class="why"><summary>Why not check first, then book?</summary>
+            <p>Because both teams can check in the same instant, and both would see a free slot. Checking and booking have to be one step.</p>
+            <details class="why"><summary>Why does that matter so much here?</summary>
+              <p>A database can hold two rows for 7 pm. A field can’t hold two matches.</p>
+            </details>
+          </details>
+        </details>
+        <div class="links"><a href="https://github.com/Nafis-Kamal-CodeQuest/TurfSync" target="_blank" rel="noopener">TurfSync on GitHub</a></div>
+      </article>
+    </div>
+    <ul class="rest">
+      <li><h3>PlantWise</h3><p>Identifies plant diseases from a photo and suggests treatments, with a blog for sharing farming knowledge. Python and Django.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website" target="_blank" rel="noopener" aria-label="PlantWise on GitHub">GitHub</a></li>
+      <li><h3>Personal Finance Tracker</h3><p>Tracks income and expenses by category, with monthly summaries and charts of spending over time. Python.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph" target="_blank" rel="noopener" aria-label="Personal Finance Tracker on GitHub">GitHub</a></li>
+      <li><h3>Banking Management GUI</h3><p>A desktop banking simulation: open an account, deposit, withdraw and check a balance. A study in object design.</p><a href="https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui" target="_blank" rel="noopener" aria-label="Banking Management GUI on GitHub">GitHub</a></li>
+    </ul>
   </section>
 
   <!-- RESEARCH -->
-  <section class="research" id="research">
-    <div class="wrap">
-      <h2>What am I still trying to figure out?</h2>
-      <div class="research-grid">
-        <article class="paper">
-          <div class="status">Ongoing research, proposal stage, with two coauthors</div>
-          <h3>Beyond the semantic shortcut: does a fix for vision-language models hold up in the real world?</h3>
-          <p>Vision-language models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (Shahgir et al., 2026) addresses it. Our study asks whether that fix still holds up on fine-grained, real-world problems. The plan is to begin with a small model, then scale to larger ones using LoRA.</p>
-          <div class="chips"><span>Vision-language models</span><span>Fine-tuning</span><span>LoRA</span></div>
-        </article>
-        <article class="paper">
-          <div class="status">Ongoing capstone research, team of four, moving into data collection</div>
-          <h3>Where should a nationwide delivery network put its warehouses?</h3>
-          <p>A last-mile delivery system for all of Bangladesh, modeled on a large operator headquartered in Dhaka that handles thousands of deliveries a day. The study asks how many new warehouses to add beyond the Dhaka hub, where they matter most, and how solar-charged electric trucks should be routed. It optimizes for cost and distance travelled, not time alone, and pairs route optimization with a simulation of nationwide demand.</p>
-          <div class="chips"><span>Route optimization</span><span>Facility location</span><span>Simulation</span><span>Electric trucks</span><span>Bangladesh</span></div>
-        </article>
-      </div>
-      <p class="note">Both projects are in progress, so there are no results to report yet.</p>
+  <section class="band d3" id="research" data-d="d3">
+    <h2>What am I still trying to figure out?</h2>
+    <div class="studies">
+      <article>
+        <h3>Where should a nationwide delivery network put its warehouses?</h3>
+        <p>A last-mile delivery system for all of Bangladesh, modelled on a large operator in Dhaka that handles thousands of deliveries a day. How many warehouses should it add beyond the Dhaka hub, where do they matter most, and how should solar-charged electric trucks be routed between them? We optimize for cost and distance, not time alone.</p>
+        <p class="state">Capstone research, team of four, moving into data collection.</p>
+        <details class="why"><summary>Why do the warehouses on the map settle where they do?</summary>
+          <p>The <a href="#top">map at the top</a> is a toy version of this question. Each district picks its nearest warehouse, then each warehouse moves to the middle of the districts that picked it. Repeat until nobody switches, from many starting points, and keep the shortest.</p>
+          <details class="why"><summary>Why isn’t that the answer?</summary>
+            <p>It measures straight lines and counts every district once. Real trucks follow roads, wait at rivers and run out of charge, and real demand is uneven.</p>
+            <details class="why"><summary>Why show it, then?</summary>
+              <p>Because it shows exactly what’s missing. The gap between the toy and the country is the research.</p>
+            </details>
+          </details>
+        </details>
+      </article>
+      <article>
+        <h3>Does a fix for vision-language models hold up in the real world?</h3>
+        <p>These models can fall into a failure called semantic anchoring, and a recent fine-tuning fix (Shahgir et al., 2026) addresses it. We ask whether it still holds on fine-grained, real-world problems, starting with a small model and scaling up with LoRA.</p>
+        <p class="state">Proposal stage, with two coauthors.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="wrap">
-      <h2>What makes code worth reading?</h2>
-      <div class="about-grid">
-        <blockquote>
-          Programs must be written for people to read, and only incidentally for machines to execute.
-          <cite>Abelson and Sussman, <i>Structure and Interpretation of Computer Programs</i></cite>
-        </blockquote>
-        <div class="prose">
-          <p>I care less about making something run than about knowing why it runs, and how it could run better. Readable, maintainable, purposeful code is what I aim for.</p>
-          <p>I’m drawn to the place where algorithms meet product thinking, where a clean abstraction solves a real person’s problem. Outside projects, I practise algorithms, study system design, and look for ways software can be both elegant and fast.</p>
-          <p class="note">I believe consistency compounds into mastery. I’m looking for an internship where I can contribute, learn fast, and ship things people use.</p>
-        </div>
-      </div>
+  <!-- THINKING -->
+  <section class="band d4" id="thinking" data-d="d4">
+    <h2 class="vh">What makes code worth reading?</h2>
+    <figure id="quote">
+      <blockquote class="quote" style="margin-top:0">
+        <p class="human flare" style="max-width:19ch">Programs must be written for people to read, and only incidentally for machines to execute.</p>
+        <p class="machine" aria-hidden="true"></p>
+      </blockquote>
+      <figcaption class="cite"><button class="btn" type="button" id="flip">Read it as a machine</button><span class="soft">Abelson and Sussman, <cite>Structure and Interpretation of Computer Programs</cite></span></figcaption>
+    </figure>
+    <div class="creed">
+      <p>I care less about making something run than about knowing why it runs, and how it could run better. Readable, maintainable, purposeful code is what I aim for.</p>
+      <p>I’m drawn to the place where algorithms meet product thinking, where a clean abstraction solves a real person’s problem. I believe consistency compounds into mastery.</p>
     </div>
   </section>
 
   <!-- PRACTICE -->
-  <section class="about" id="practice">
-    <div class="wrap">
-      <h2>How do I get better at hard problems?</h2>
-      <div class="stats">
-        <div class="stat"><b>200+</b><span>problems solved</span></div>
-        <div class="stat"><b>120</b><span>day streak</span></div>
-        <div class="stat"><b>0</b><span>contest rating</span></div>
+  <section class="band d5" id="practice" data-d="d5">
+    <div class="prac">
+      <div>
+        <h2>How do I get better at hard problems?</h2>
+        <p class="big">One at a time. 200+ solved, 120 days in a row.</p>
       </div>
-      <div class="bars">
-        <div class="bar"><span>Easy</span><i style="--w:60%"></i><em>150 / 250</em></div>
-        <div class="bar"><span>Medium</span><i style="--w:29%"></i><em>100 / 350</em></div>
-        <div class="bar"><span>Hard</span><i style="--w:10%"></i><em>15 / 150</em></div>
+      <div class="field" id="field">
+        <div><p><span>Easy</span><span>150 of 250</span></p><canvas data-n="150" data-of="250" aria-hidden="true"></canvas></div>
+        <div><p><span>Medium</span><span>100 of 350</span></p><canvas data-n="100" data-of="350" aria-hidden="true"></canvas></div>
+        <div><p><span>Hard</span><span>15 of 150</span></p><canvas data-n="15" data-of="150" aria-hidden="true"></canvas></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="wrap">
+  <!-- THE BOTTOM -->
+  <section class="band end d6" id="contact" data-d="d6">
+    <canvas id="deep" aria-hidden="true"></canvas>
+    <div>
       <h2>Have a problem worth thinking through?</h2>
       <a class="mail" href="mailto:nafis.kamal.ii7@gmail.com">nafis.kamal.ii7@gmail.com</a>
-      <div class="elsewhere">
-        <a class="link" href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener">GitHub</a>
-        <a class="link" href="https://www.linkedin.com/in/nafis-kamal-657250373/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="link" href="cv.pdf" download>Download CV</a>
+      <div class="links">
+        <a href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nafis-kamal-657250373/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="cv.pdf" download>Download CV</a>
       </div>
     </div>
+    <footer><span>© 2026 Nafis Kamal. Dhaka, Bangladesh.</span><span>It’s questions all the way down.</span></footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Nafis Kamal. Dhaka, Bangladesh.</div>
-</footer>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
+/* Outline and rivers: Natural Earth (public domain). Flat lists of lon,lat in hundredths of a degree.
+   d: the 64 district towns. */
+const GEO={"o":[[9258,2198,9259,2189,9258,2173,9259,2150,9264,2132,9263,2128,9257,2125,9252,2136,9240,2137,9235,2145,9232,2146,9228,2142,9224,2142,9218,2130,9217,2118,9222,2109,9227,2106,9226,2094,9233,2077,9232,2074,9221,2093,9219,2100,9205,2115,9205,2130,9195,2144,9198,2149,9202,2149,9199,2156,9204,2164,9203,2170,9200,2165,9198,2165,9198,2171,9196,2169,9195,2172,9195,2174,9199,2176,9196,2176,9199,2179,9190,2179,9195,2188,9192,2186,9186,2211,9185,2214,9187,2214,9185,2215,9184,2212,9181,2218,9184,2225,9181,2231,9187,2234,9191,2242,9189,2242,9188,2236,9179,2230,9183,2225,9179,2224,9174,2241,9168,2253,9155,2270,9146,2276,9149,2290,9146,2283,9142,2280,9141,2275,9135,2277,9137,2276,9136,2274,9129,2274,9133,2272,9132,2270,9124,2270,9124,2272,9118,2273,9120,2270,9117,2268,9125,2266,9126,2264,9124,2258,9120,2254,9113,2253,9109,2254,9102,2268,9100,2268,9104,2259,9099,2257,9094,2259,9088,2268,9084,2268,9079,2274,9072,2294,9063,2306,9064,2319,9067,2327,9065,2330,9066,2332,9063,2332,9061,2334,9060,2345,9063,2349,9072,2350,9072,2354,9071,2355,9068,2356,9070,2353,9070,2351,9067,2352,9061,2349,9059,2356,9063,2360,9061,2361,9056,2359,9055,2356,9048,2358,9050,2356,9058,2354,9058,2345,9055,2338,9025,2346,9039,2337,9043,2333,9057,2329,9061,2323,9061,2320,9059,2322,9060,2312,9057,2308,9055,2308,9056,2311,9052,2308,9045,2307,9045,2306,9051,2292,9054,2290,9052,2288,9048,2288,9044,2280,9041,2279,9042,2277,9037,2276,9044,2273,9046,2275,9049,2271,9051,2261,9046,2258,9044,2249,9047,2258,9052,2258,9056,2256,9061,2247,9059,2247,9059,2245,9062,2238,9061,2231,9056,2220,9050,2218,9045,2208,9041,2209,9039,2210,9042,2220,9041,2228,9039,2229,9039,2221,9041,2218,9033,2204,9027,2186,9018,2180,9009,2183,9013,2193,9007,2185,9002,2186,9003,2194,9009,2200,9011,2205,9016,2211,9022,2212,9024,2217,9024,2220,9021,2213,9015,2211,9004,2199,9000,2200,9004,2206,9004,2213,9008,2216,9005,2216,8998,2204,8998,2199,8997,2197,8993,2200,8988,2227,9001,2249,8995,2244,8992,2239,8987,2242,8988,2234,8984,2227,8987,2209,8985,2207,8980,2208,8985,2203,8985,2197,8989,2190,8988,2188,8979,2183,8977,2185,8971,2183,8966,2185,8965,2193,8962,2187,8970,2178,8967,2175,8960,2176,8961,2172,8959,2170,8954,2175,8953,2181,8956,2188,8957,2203,8961,2211,8957,2220,8961,2226,8963,2234,8955,2221,8958,2211,8955,2199,8953,2198,8954,2209,8949,2219,8949,2227,8948,2230,8948,2210,8949,2214,8952,2208,8951,2204,8949,2203,8952,2196,8951,2191,8946,2186,8947,2178,8941,2172,8937,2174,8937,2183,8939,2190,8935,2197,8936,2189,8930,2181,8928,2182,8929,2176,8927,2170,8930,2168,8925,2165,8921,2165,8922,2171,8919,2181,8915,2179,8910,2182,8908,2191,8909,2200,8906,2207,8908,2218,8901,2229,8902,2229,8900,2233,8899,2240,8900,2243,8897,2253,8893,2255,8896,2258,8891,2274,8894,2278,8894,2285,8889,2288,8884,2298,8885,2308,8896,2320,8882,2324,8878,2322,8870,2325,8869,2329,8877,2349,8876,2350,8872,2347,8861,2359,8857,2359,8857,2363,8854,2364,8858,2386,8865,2387,8871,2393,8870,2400,8873,2404,8867,2408,8868,2415,8875,2421,8874,2429,8866,2434,8863,2429,8848,2432,8840,2437,8811,2450,8809,2454,8808,2460,8806,2463,8802,2465,8805,2475,8808,2476,8809,2480,8814,2484,8811,2492,8820,2495,8824,2488,8832,2487,8843,2505,8844,2519,8856,2517,8863,2519,8878,2516,8882,2520,8892,2517,8891,2519,8893,2519,8893,2523,8898,2528,8898,2530,8890,2530,8884,2533,8880,2540,8881,2546,8877,2550,8874,2551,8874,2550,8867,2546,8853,2550,8842,2559,8842,2565,8826,2579,8823,2580,8813,2577,8809,2583,8807,2591,8815,2603,8814,2609,8816,2614,8822,2618,8833,2622,8834,2628,8843,2636,8850,2635,8846,2645,8835,2648,8834,2645,8832,2647,8839,2662,8841,2655,8866,2642,8865,2639,8871,2633,8865,2628,8866,2626,8875,2629,8878,2628,8882,2623,8888,2628,8898,2622,8902,2623,8904,2625,8900,2628,8901,2630,8898,2629,8897,2633,8891,2635,8889,2639,8894,2644,8904,2638,8906,2635,8910,2633,8909,2631,8907,2631,8907,2629,8912,2615,8921,2610,8924,2606,8934,2600,8939,2602,8941,2599,8949,2600,8954,2596,8956,2602,8961,2607,8957,2609,8960,2612,8956,2614,8959,2617,8961,2616,8961,2622,8965,2622,8966,2616,8972,2615,8976,2603,8979,2599,8981,2600,8983,2598,8979,2595,8983,2593,8978,2581,8983,2563,8980,2537,8982,2528,8991,2530,9013,2521,9036,2515,9062,2517,9071,2515,9075,2517,9082,2514,9124,2520,9143,2514,9157,2516,9160,2513,9164,2512,9168,2515,9171,2514,9173,2517,9203,2518,9212,2514,9217,2513,9223,2508,9230,2507,9248,2493,9249,2489,9248,2486,9238,2484,9229,2489,9222,2489,9223,2478,9216,2456,9211,2451,9211,2441,9206,2437,9195,2438,9197,2432,9192,2434,9190,2434,9191,2426,9188,2416,9184,2416,9181,2418,9181,2422,9173,2423,9173,2416,9170,2414,9167,2416,9163,2422,9161,2412,9158,2410,9152,2409,9136,2410,9134,2400,9127,2399,9122,2391,9123,2384,9121,2377,9113,2372,9118,2367,9114,2365,9114,2361,9120,2350,9123,2347,9126,2337,9129,2336,9127,2333,9131,2310,9137,2306,9136,2322,9137,2326,9139,2326,9146,2318,9152,2300,9158,2297,9159,2294,9162,2298,9171,2300,9180,2309,9174,2327,9182,2340,9191,2345,9194,2350,9192,2365,9192,2372,9202,2364,9206,2366,9211,2372,9215,2373,9219,2365,9222,2371,9226,2371,9225,2361,9230,2343,9235,2335,9236,2328,9233,2317,9236,2293,9243,2287,9244,2276,9250,2270,9250,2256,9258,2217,9258,2214,9254,2213,9258,2198],[9194,2176,9198,2161,9197,2152,9196,2151,9189,2151,9190,2149,9188,2148,9186,2152,9187,2158,9185,2173,9187,2175,9190,2174,9189,2168,9191,2173,9190,2177,9194,2178,9194,2176],[8912,2178,8914,2177,8913,2172,8905,2179,8906,2184,8905,2192,8907,2190,8909,2179,8912,2178],[9189,2187,9183,2173,9184,2189,9187,2193,9189,2187],[9059,2199,9061,2194,9050,2186,9053,2188,9051,2190,9052,2194,9059,2199],[9033,2194,9037,2199,9039,2200,9032,2184,9033,2194],[9044,2204,9049,2198,9048,2195,9042,2190,9039,2194,9042,2204,9044,2204],[9054,2206,9048,2203,9049,2208,9061,2216,9059,2210,9059,2213,9056,2202,9051,2200,9050,2202,9054,2206],[9094,2221,9096,2220,9096,2214,9093,2212,9092,2216,9094,2221],[9095,2223,9094,2223,9098,2236,9099,2230,9095,2223],[9115,2236,9119,2223,9114,2215,9106,2209,9102,2209,9101,2212,9106,2219,9107,2239,9115,2236],[9062,2242,9060,2245,9063,2243,9066,2238,9066,2236,9065,2238,9064,2237,9064,2231,9062,2242],[9116,2250,9120,2251,9120,2247,9116,2245,9111,2246,9112,2249,9116,2250],[9147,2259,9156,2248,9156,2240,9151,2240,9145,2245,9142,2253,9147,2259],[9079,2250,9086,2243,9084,2234,9084,2218,9077,2208,9076,2206,9075,2208,9069,2201,9065,2199,9064,2202,9068,2210,9063,2203,9061,2202,9060,2204,9063,2212,9063,2218,9068,2228,9069,2238,9065,2255,9056,2260,9058,2276,9065,2279,9079,2250],[9065,2285,9068,2281,9059,2281,9053,2277,9052,2271,9049,2275,9046,2277,9047,2287,9059,2288,9065,2285],[9067,2295,9063,2295,9067,2292,9064,2292,9060,2296,9052,2295,9051,2298,9053,2301,9059,2303,9067,2295],[9051,2307,9052,2305,9047,2301,9046,2306,9051,2307],[9052,2332,9049,2332,9043,2339,9054,2335,9059,2330,9053,2333,9052,2332]],"r":[[9279,2143,9274,2156,9278,2160,9278,2173],[9220,2250,9216,2251,9214,2247,9211,2245,9204,2246,9202,2242,9191,2242],[9116,2436,9116,2427,9108,2425,9100,2416,9104,2408,9098,2401],[9279,2485,9273,2490,9271,2488,9273,2486,9270,2486,9270,2484,9266,2483,9265,2486,9259,2488,9248,2486,9249,2491,9245,2496,9231,2503,9222,2495,9201,2486,9193,2486,9179,2490,9177,2488,9171,2493,9170,2498,9167,2500,9170,2500,9168,2502,9169,2503,9162,2501,9158,2503,9157,2505,9153,2506,9151,2508,9148,2506,9144,2509,9137,2502,9139,2496,9137,2496,9135,2489,9138,2484,9136,2480,9139,2477,9138,2472,9135,2467,9130,2465,9129,2460,9124,2458,9120,2450,9118,2449,9117,2450,9116,2448,9120,2444,9116,2438,9116,2436],[9098,2401,9094,2398,9085,2396,9085,2388,9076,2385,9076,2380,9072,2372,9075,2368,9072,2365,9065,2367,9065,2362,9063,2360],[9096,2679,9091,2673,9092,2665,9084,2648,9086,2642,9080,2633,9075,2632,9072,2626,9066,2624,9065,2619],[9273,2661,9266,2659,9259,2652,9240,2654,9233,2651,9224,2647,9223,2644,9220,2645,9217,2644,9208,2638,9206,2630,9169,2617,9161,2617,9150,2614,9139,2617,9129,2617,9114,2621,9085,2613,9068,2619,9049,2623,9042,2617,8995,2601,8985,2589,8974,2571,8970,2557,8971,2548,8967,2532,8970,2524,8963,2507,8961,2496,8966,2487,8967,2479,8972,2473,8977,2455,8975,2428,8973,2422,8974,2412,8970,2402,8970,2396,8979,2380,8986,2375,8991,2367,8999,2364,9025,2346],[8976,2427,8983,2420,8983,2414,8988,2413,8997,2403,9005,2404,9004,2402,9009,2401,9011,2396,9021,2392,9025,2384,9022,2373,9032,2375,9047,2364,9048,2363,9046,2361,9048,2358],[8861,2675,8866,2666,8876,2657,8878,2646,8894,2628,8909,2614,8917,2595,8923,2592,8932,2583,8940,2582,8948,2576,8954,2567,8956,2556,8966,2553,8967,2547,8970,2543],[8791,2500,8794,2500,8796,2497,8791,2486,8795,2480,8796,2472,8801,2466,8806,2463,8808,2460,8809,2454,8812,2449,8819,2446,8831,2449,8839,2439,8844,2435,8852,2437,8868,2433,8874,2429,8875,2422,8873,2419,8875,2415,8882,2412,8893,2417,8896,2417,8904,2410,8909,2398],[8794,2481,8792,2478,8792,2473,8794,2462,8806,2452,8808,2446,8812,2445,8811,2441,8815,2441,8816,2437,8825,2431,8823,2429,8825,2427,8826,2414,8819,2400,8823,2399,8820,2397,8824,2377,8816,2370,8815,2363,8822,2361,8824,2364,8826,2358,8832,2361,8832,2357,8828,2355,8837,2352,8834,2344,8838,2341,8838,2339,8837,2335,8834,2333,8835,2327,8839,2322,8846,2321,8847,2319,8845,2314,8850,2311,8847,2306,8850,2305,8844,2303,8841,2295],[8843,2436,8842,2433,8845,2428,8852,2426,8854,2423,8854,2420,8851,2420,8853,2418,8852,2414,8856,2414,8857,2412,8862,2411,8863,2407,8865,2408,8863,2399,8879,2396,8886,2391,8885,2388,8887,2387,8886,2385,8887,2370,8886,2368,8883,2368,8883,2364,8876,2363,8877,2360,8874,2359,8874,2356,8879,2349,8883,2349,8883,2343,8891,2347,8891,2343,8889,2341,8894,2340,8893,2337,8891,2338,8891,2336,8899,2337,8897,2342,8902,2338,8902,2326,8900,2322,8904,2321,8905,2318,8904,2317,8912,2308,8908,2300,8908,2298,8912,2297,8909,2293,8913,2293,8914,2289,8911,2289,8913,2283,8916,2282,8915,2279,8919,2281,8917,2277,8919,2277,8920,2275,8926,2274,8931,2269,8930,2268,8926,2271,8930,2264,8929,2260],[8909,2398,8916,2393,8932,2393,8953,2382,8971,2386,8975,2385],[8909,2398,8910,2393,8925,2382,8926,2375,8935,2367,8942,2367,8953,2354,8950,2351,8950,2349,8952,2351,8955,2351,8960,2347,8963,2337,8960,2338,8960,2335,8964,2329,8967,2329,8963,2324,8968,2323,8969,2317,8974,2319,8976,2317,8971,2312,8968,2314,8968,2311,8972,2309,8983,2293,8994,2286,9001,2275,9002,2265,9001,2249],[9009,2358,9007,2351,9011,2344,9008,2339,9006,2339,9012,2337,9013,2330,9010,2330,9010,2326,9013,2328,9015,2324,9021,2323,9021,2319],[9021,2319,9019,2317,9017,2318,9018,2320,9021,2319],[9021,2319,9025,2318,9024,2312,9033,2309,9029,2304,9033,2304,9032,2300,9038,2293,9037,2285,9039,2277],[8841,2295,8850,2293,8856,2299,8862,2297,8863,2294,8872,2294,8877,2286,8885,2283,8884,2275,8881,2274,8881,2272,8887,2266,8893,2266,8894,2264,8896,2259,8893,2255,8897,2253,8900,2245,8899,2239,8902,2230,8901,2229,8908,2218,8906,2213],[8841,2295,8835,2278,8837,2270,8834,2258,8832,2256,8825,2255,8824,2252,8813,2247,8814,2240,8811,2238,8810,2231,8807,2223],[8929,2260,8927,2264,8926,2263,8927,2258,8925,2251,8929,2247,8926,2244,8925,2238,8928,2236,8928,2231,8932,2228,8931,2224,8934,2213,8939,2209,8935,2202,8935,2197],[8948,2230,8944,2233,8943,2253,8935,2260,8931,2259,8929,2260],[9066,2280,9065,2283,9062,2283,9058,2279],[9067,2247,9070,2248,9072,2246,9068,2239],[9072,2245,9074,2240,9078,2240,9086,2234]],"d":[["Cumilla",91.18,23.47],["Feni",91.38,23.02],["Brahmanbaria",91.11,23.96],["Rangamati",92.18,22.66],["Noakhali",91.1,22.87],["Chandpur",90.67,23.23],["Lakshmipur",90.84,22.94],["Chattogram",91.83,22.34],["Cox's Bazar",91.97,21.44],["Khagrachhari",91.98,23.12],["Bandarban",92.22,22.2],["Sirajganj",89.7,24.45],["Pabna",89.23,24.0],["Bogura",89.38,24.85],["Rajshahi",88.56,24.37],["Natore",89.0,24.42],["Joypurhat",89.04,25.1],["Chapainababganj",88.28,24.6],["Naogaon",88.92,24.83],["Jashore",89.21,23.17],["Satkhira",89.07,22.72],["Meherpur",88.63,23.76],["Narail",89.51,23.17],["Chuadanga",88.84,23.64],["Kushtia",89.12,23.9],["Magura",89.42,23.49],["Khulna",89.57,22.82],["Bagerhat",89.79,22.65],["Jhenaidah",89.15,23.54],["Jhalokati",90.2,22.64],["Patuakhali",90.33,22.36],["Pirojpur",90.0,22.58],["Barishal",90.37,22.7],["Bhola",90.65,22.69],["Barguna",90.13,22.16],["Sylhet",91.87,24.89],["Moulvibazar",91.78,24.48],["Habiganj",91.42,24.37],["Sunamganj",91.4,25.07],["Narsingdi",90.72,23.93],["Gazipur",90.43,24.0],["Shariatpur",90.35,23.21],["Narayanganj",90.5,23.63],["Tangail",89.92,24.26],["Kishoreganj",90.78,24.44],["Manikganj",90.0,23.86],["Dhaka",90.41,23.71],["Munshiganj",90.54,23.54],["Rajbari",89.64,23.76],["Madaripur",90.19,23.16],["Gopalganj",89.83,23.01],["Faridpur",89.84,23.61],["Panchagarh",88.55,26.34],["Dinajpur",88.64,25.62],["Lalmonirhat",89.45,25.92],["Nilphamari",88.86,25.93],["Gaibandha",89.53,25.33],["Thakurgaon",88.46,26.03],["Rangpur",89.24,25.76],["Kurigram",89.64,25.81],["Sherpur",90.02,25.02],["Mymensingh",90.41,24.75],["Jamalpur",89.94,24.94],["Netrakona",90.73,24.87]]};
+
+/* Everything on the map is measured in km from its top-left corner. */
+const W=475,H=665,KX=111.32*Math.cos(23.7*Math.PI/180),KY=110.7;
+const km=(lon,lat)=>[(lon-88)*KX,(26.68-lat)*KY];
+const path=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push(km(f[i]/100,f[i+1]/100));return o};
+const land=GEO.o.map(path),rivers=GEO.r.map(path),towns=GEO.d.map(d=>km(d[1],d[2]));
+const inside=(x,y)=>{let r=false;for(const p of land)for(let i=0,j=p.length-1;i<p.length;j=i++){
+  const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
+const segDist=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;
+  const t=l?clamp(((x-a[0])*dx+(y-a[1])*dy)/l,0,1):0;return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)};
+const wet=(x,y)=>rivers.some(r=>{for(let i=1;i<r.length;i++)if(segDist(x,y,r[i-1],r[i])<4.3)return true;return false});
+const hex=(s,ok)=>{const o=[];let row=0;for(let y=s/2;y<H;y+=s*.866,row++)for(let x=row%2?s/2:s;x<W;x+=s)if(ok(x,y))o.push([x,y]);return o};
+
+/* One stitch per patch of land. Rivers are the places left unstitched. */
+const ground=hex(8.4,(x,y)=>inside(x,y)&&!wet(x,y));
+
+/* The same number of stitches, arranged as a question mark. */
+function mark(n){
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.font='600 780px Commissioner, sans-serif';g.textAlign='center';
+  const m=g.measureText('?');
+  g.fillText('?',W/2,H/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  const px=g.getImageData(0,0,W,H).data,ok=(x,y)=>px[((y|0)*W+(x|0))*4+3]>127;
+  let s=9,p=hex(s,ok);while(p.length<n&&s>2)p=hex(s-=.1,ok);
+  const extra=p.length-n;                       // thin evenly down to n
+  return extra>0?p.filter((_,i)=>Math.floor(i*extra/p.length)===Math.floor((i+1)*extra/p.length)).slice(0,n):p;
+}
+const fit=(cv,w)=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  cv.width=r.width*d;cv.height=r.height*d;return cv.width/w};
+const seen=(el,f)=>new IntersectionObserver(e=>f(e[e.length-1].isIntersecting)).observe(el);
+
+/* ---------- the map ---------- */
+const mapEl=$('#map'),sea=$('#sea'),dhaka=towns[GEO.d.findIndex(d=>d[0]==='Dhaka')];
+const hubs=[{x:dhaka[0],y:dhaka[1],fixed:true},{x:km(91.5,24.6)[0],y:km(91.5,24.6)[1]}];
+const spare=[km(89.1,25.3),km(91.9,22.6),km(89.4,23),km(90.4,22.6)];
+const nearest=(x,y)=>{let b=hubs[0],m=1e9;for(const h of hubs){const d=Math.hypot(h.x-x,h.y-y);if(d<m){m=d;b=h}}return[b,m]};
+const ramp=[[35,56,196],[122,58,190],[232,62,92],[255,75,31]];
+const shades=Array.from({length:12},(_,i)=>{const t=i/11*3,k=Math.min(2,t|0),f=t-k;
+  return`rgb(${ramp[k].map((v,j)=>Math.round(v+(ramp[k+1][j]-v)*f))})`});
+let scale=1,S=[],born=0,busy=false,visible=true;
+function draw(now){
+  const g=sea.getContext('2d'),age=calm?1e9:now-born,buckets=shades.map(()=>new Path2D());
+  let moving=age<3600;
+  g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,W,H);
+  for(const s of S){
+    const t=clamp((age-1100-s.late)/1000,0,1),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const x=s.q[0]+(s.p[0]-s.q[0])*e,y=s.q[1]+(s.p[1]-s.q[1])*e;
+    const[h,d]=nearest(s.p[0],s.p[1]);
+    const want=e<.4?s.lean:Math.atan2(h.y-s.p[1],h.x-s.p[0]);
+    let da=(want-s.a)%Math.PI;if(da>Math.PI/2)da-=Math.PI;if(da<-Math.PI/2)da+=Math.PI;
+    if(Math.abs(da)>.01){s.a+=calm?da:da*.16;moving=true}
+    const far=clamp((d-45)/130,0,1)*e;
+    const l=(1-e)*2.7+e*(2.6+far*3.2),cx=Math.cos(s.a)*l,cy=Math.sin(s.a)*l,b=buckets[Math.round(far*11)];
+    b.moveTo(x-cx,y-cy);b.lineTo(x+cx,y+cy);
+  }
+  g.lineCap='round';g.lineWidth=1.75;
+  buckets.forEach((b,i)=>{g.strokeStyle=shades[i];g.stroke(b)});
+  if(calm||age>2700){                              // routes: one per district
+    const k=calm?1:clamp((age-2700)/800,0,1);
+    g.fillStyle=g.strokeStyle='#0B1038';g.lineWidth=.8;g.beginPath();
+    for(const t of towns){const[h]=nearest(t[0],t[1]);g.moveTo(h.x,h.y);g.lineTo(h.x+(t[0]-h.x)*k,h.y+(t[1]-h.y)*k)}
+    g.globalAlpha=.55;g.stroke();g.globalAlpha=k;
+    for(const t of towns){g.beginPath();g.arc(t[0],t[1],2.3,0,7);g.fill()}
+    g.globalAlpha=1;
+  }
+  if(moving&&visible)requestAnimationFrame(draw);else busy=false;
+}
+const wake=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
+const mean=hs=>towns.reduce((s,t)=>s+Math.min(...hs.map(h=>Math.hypot(h.x-t[0],h.y-t[1]))),0)/towns.length;
+const place=()=>{
+  for(const h of hubs){h.el.style.left=h.x/W*sea.clientWidth+'px';h.el.style.top=h.y/H*sea.clientHeight+'px'}
+  $('#km').textContent=Math.round(mean(hubs));
+  $('#less').disabled=hubs.length<3;$('#more').disabled=hubs.length>5;wake()};
+const tell=t=>$('#say').textContent=t||`${hubs.length} warehouses. ${Math.round(mean(hubs))} km on average.`;
+const ashore=(x,y)=>{if(inside(x,y))return[x,y];let b,m=1e9;for(const p of ground){const d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;b=p}}return b};
+function build(h){
+  const el=h.el=document.createElement(h.fixed?'div':'button');el.className='hub'+(h.fixed?' fixed':'');
+  if(h.fixed)el.innerHTML='<span>Dhaka hub</span>';
+  else{
+    el.type='button';el.setAttribute('aria-label','Warehouse. Use the arrow keys to move it.');
+    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);h.drag=true;glide++};
+    el.onpointermove=e=>{if(!h.drag)return;const r=sea.getBoundingClientRect();
+      [h.x,h.y]=ashore((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);place()};
+    el.onpointerup=el.onpointercancel=()=>{if(h.drag){h.drag=false;tell()}};
+    el.onkeydown=e=>{const v={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+      if(!v)return;e.preventDefault();glide++;const x=h.x+v[0],y=h.y+v[1];if(inside(x,y)){h.x=x;h.y=y;place();tell()}};
+  }
+  mapEl.insertBefore(el,mapEl.querySelector('.bay'));
+}
+let glide=0;
+function solve(){
+  // Alternate: districts pick their nearest warehouse, warehouses move to the
+  // geometric median of the districts that picked them. Dhaka never moves.
+  const n=hubs.length-1;let best=hubs.map(h=>({x:h.x,y:h.y})),cost=mean(best);
+  for(let run=0;run<60;run++){
+    const hs=[{...best[0]}];
+    for(let i=0;i<n;i++){const s=run?towns[Math.random()*64|0]:[hubs[i+1].x,hubs[i+1].y];hs.push({x:s[0],y:s[1]})}
+    for(let it=0;it<40;it++){
+      const own=hs.map(()=>[]);
+      for(const t of towns){let b=0,m=1e9;hs.forEach((h,i)=>{const d=Math.hypot(h.x-t[0],h.y-t[1]);if(d<m){m=d;b=i}});own[b].push(t)}
+      for(let i=1;i<=n;i++)if(own[i].length){let sx=0,sy=0,sw=0;
+        for(const t of own[i]){const w=1/Math.max(1,Math.hypot(hs[i].x-t[0],hs[i].y-t[1]));sx+=t[0]*w;sy+=t[1]*w;sw+=w}
+        hs[i].x=sx/sw;hs[i].y=sy/sw}
+    }
+    const c=mean(hs);if(c<cost-.05&&hs.every(h=>inside(h.x,h.y))){cost=c;best=hs}
+  }
+  // send each warehouse to the closest free destination
+  const to=best.slice(1),from=hubs.map(h=>[h.x,h.y]),goal=[null];
+  for(let i=1;i<=n;i++){to.sort((a,b)=>Math.hypot(a.x-hubs[i].x,a.y-hubs[i].y)-Math.hypot(b.x-hubs[i].x,b.y-hubs[i].y));goal.push(to.shift())}
+  const id=++glide,t0=performance.now();
+  const step=now=>{if(id!==glide)return;const t=calm?1:clamp((now-t0)/1100,0,1),e=1-Math.pow(1-t,4);
+    for(let i=1;i<=n;i++){hubs[i].x=from[i][0]+(goal[i].x-from[i][0])*e;hubs[i].y=from[i][1]+(goal[i].y-from[i][1])*e}
+    place();t<1?requestAnimationFrame(step):tell()};
+  requestAnimationFrame(step);
+}
+$('#solve').onclick=solve;
+$('#more').onclick=()=>{if(hubs.length>5)return;glide++;
+  const far=spare.map(p=>[p,nearest(p[0],p[1])[1]]).sort((a,b)=>b[1]-a[1])[0][0];
+  const h={x:far[0],y:far[1]};hubs.push(h);build(h);place();tell()};
+$('#less').onclick=()=>{if(hubs.length<3)return;glide++;hubs.pop().el.remove();place();tell()};
+
+/* ---------- the question at the bottom: every stitch turns to face you ---------- */
+const deep=$('#deep');let D=[],ds=1,eye=[-200,300],dbusy=false,dvis=false;
+function drawDeep(){
+  const g=deep.getContext('2d');let mv=false;g.setTransform(ds,0,0,ds,0,0);g.clearRect(0,0,W,H);
+  const cold=new Path2D(),hot=new Path2D();
+  for(const s of D){
+    const dx=eye[0]-s.q[0],dy=eye[1]-s.q[1],d=Math.hypot(dx,dy);
+    let da=(Math.atan2(dy,dx)-s.a)%Math.PI;if(da>Math.PI/2)da-=Math.PI;if(da<-Math.PI/2)da+=Math.PI;
+    if(Math.abs(da)>.01){s.a+=calm?da:da*.1;mv=true}
+    const l=2.5+2.2*clamp(1-d/170,0,1),cx=Math.cos(s.a)*l,cy=Math.sin(s.a)*l,b=d<62?hot:cold;
+    b.moveTo(s.q[0]-cx,s.q[1]-cy);b.lineTo(s.q[0]+cx,s.q[1]+cy);
+  }
+  g.lineCap='round';g.lineWidth=1.7;g.strokeStyle='#93A5FF';g.stroke(cold);g.strokeStyle='#FF4B1F';g.stroke(hot);
+  if(mv&&dvis)requestAnimationFrame(drawDeep);else dbusy=false;
+}
+const wakeDeep=()=>{if(!dbusy&&D.length){dbusy=true;requestAnimationFrame(drawDeep)}};
+seen(deep,v=>{dvis=v;if(v)wakeDeep()});
+$('#contact').addEventListener('pointermove',e=>{const r=deep.getBoundingClientRect();
+  eye=[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];wakeDeep()});
+
+/* ---------- practice: one stitch per problem ---------- */
+function drawField(){
+  for(const c of $$('#field canvas')){
+    const n=+c.dataset.n,of=+c.dataset.of,w=c.parentNode.clientWidth,cols=w<520?25:50,p=w/cols,rh=w<520?20:22;
+    c.style.height=Math.ceil(of/cols)*rh+'px';const s=fit(c,w),g=c.getContext('2d');g.scale(s,s);g.lineCap='round';
+    for(let i=0;i<of;i++){const x=(i%cols+.5)*p,y=((i/cols|0)+.5)*rh,done=i<n;
+      g.strokeStyle=done?'#fff':'#5364C4';g.lineWidth=done?2.6:1.6;g.beginPath();
+      if(done){g.moveTo(x,y-6.5);g.lineTo(x,y+6.5)}else{g.moveTo(x-3,y);g.lineTo(x+3,y)}g.stroke()}
+  }
+}
+
+/* ---------- size, start ---------- */
+function size(){scale=fit(sea,W);const r=deep.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  deep.width=r.width*d;deep.height=r.height*d;ds=deep.width/W;place();wakeDeep();drawField()}
+hubs.forEach(build);
+Promise.race([document.fonts.load('600 80px Commissioner','?'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{
+  const q=mark(ground.length);
+  S=ground.map((p,i)=>({p,q:q[i]||p,a:Math.PI/2,lean:Math.PI/2.6,late:p[1]*.55+Math.random()*180}));
+  D=q.map(p=>({q:p,a:0}));
+  born=performance.now();size();
+  setTimeout(()=>mapEl.classList.add('ready'),calm?0:2700);
+  addEventListener("resize",size);
+});
+seen(sea,v=>{visible=v;if(v)wake()});
+
+/* header follows the depth */
+const bar=$('#bar'),depths=$$('[data-d]');let cur='d0';
+const sound=()=>{let d='d0';for(const s of depths)if(s.getBoundingClientRect().top<=65)d=s.dataset.d;
+  if(d!==cur){cur=d;bar.className=d}};
+addEventListener('scroll',sound,{passive:true});sound();
+
+/* ---------- Aizaah: 24 distributors around one site ---------- */
+const NS='http://www.w3.org/2000/svg',svg=$('#ring svg'),spokes=[];
+for(let i=0;i<24;i++){
+  const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',0);l.setAttribute('x2',0);l.setAttribute('y1',-292);l.setAttribute('y2',-226);
+  l.setAttribute('stroke','#2338C4');l.setAttribute('stroke-width',11);l.setAttribute('stroke-linecap','round');
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform',`rotate(${i*15})`);g.append(l);svg.append(g);spokes.push(l);
+}
+let turn=0;
+$('#order').onclick=async e=>{
+  const b=e.currentTarget,l=spokes[turn],say=$('#ringsay');b.disabled=true;turn=(turn+7)%24;
+  l.setAttribute('stroke','#FF4B1F');say.textContent='A distributor signs in';
+  await wait(900);say.textContent='The bulk order goes in';
+  if(!calm&&l.animate)await l.animate([{transform:'none'},{transform:'translateY(62px)'},{transform:'none'}],{duration:800,easing:'ease-in-out'}).finished;
+  say.textContent='Order placed';l.setAttribute('stroke','#0B1038');b.disabled=false;b.textContent='Place another';
+};
+
+/* ---------- ScholarMate: is it real? ---------- */
+$('#check').onclick=async e=>{
+  const b=e.currentTarget,li=$$('#refs li');b.disabled=true;
+  li.forEach(x=>{x.className='';x.querySelector('em').textContent=''});
+  $('#refsay').textContent='Looking each one up.';
+  for(const x of li){await wait(600);x.querySelector('em').textContent=x.dataset.r+'.';x.className=x.dataset.r[0]==='N'?'no':'yes'}
+  $('#refsay').textContent='Two are real. One is gone.';b.disabled=false;b.textContent='Check again';
+};
+
+/* ---------- TurfSync: two teams, one slot ---------- */
+$('#race').onclick=async e=>{
+  const b=e.currentTarget,box=$('#slots'),slot=box.children[3],T=$$('.team'),say=$('#racesay');b.disabled=true;
+  slot.classList.remove('taken');T.forEach(t=>{t.classList.remove('lost');t.style.transform=''});await wait(300);
+  const win=Math.random()<.5?0:1,x=slot.offsetLeft+slot.offsetWidth/2;
+  T.forEach((t,i)=>t.style.transform=`translate(${x-t.offsetLeft-t.offsetWidth/2+(i?38:-38)}px,8px)`);
+  say.textContent='Both ask for 7 pm.';await wait(950);
+  slot.classList.add('taken');T[win].style.transform=`translate(${x-T[win].offsetLeft-T[win].offsetWidth/2}px,18px)`;
+  T[1-win].classList.add('lost');T[1-win].style.transform='';
+  say.textContent=`Team ${'AB'[win]} got it. Team ${'AB'[1-win]} was told it’s taken.`;b.disabled=false;b.textContent='Try again';
+};
+
+/* ---------- the quote, for people and for machines ---------- */
+const line=$('.human').textContent;
+$('.machine').textContent=[...line].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(' ');
+$('#flip').onclick=e=>{const on=$('#quote').classList.toggle('asm');e.currentTarget.textContent=on?'Read it as a person':'Read it as a machine'};
+})();
+</script>
 </body>
 </html>
